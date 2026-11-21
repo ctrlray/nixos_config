@@ -51,6 +51,7 @@ services.xserver.videoDrivers = [ "nvidia" ];
 hardware.nvidia = {
 	open = false;
 	branch = "legacy_580";
+	forceFullCompositionPipeline = true;
 	};
 
 # Configure keymap in X11
@@ -120,6 +121,7 @@ system.stateVersion = "26.05";
 services.picom = {
     enable = true;
     backend = "glx";
+    vSync = true;
     shadow = true;
     shadowOpacity = 0.5;
     settings = {
@@ -138,5 +140,16 @@ environment.variables = {
 	XCURSOR_SIZE  = "48";
 };
 
+# Turn off mouse accel
+services.libinput = {
+  enable = true;
+  mouse = {
+    accelProfile = "flat";
+    accelSpeed = "0";
+  };
+};
+
+# Flakes
+nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
 }

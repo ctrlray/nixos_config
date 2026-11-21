@@ -15,7 +15,7 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.users.youruser = import ./home.nix;
+          home-manager.users.eray= import ./home.nix;
         }
       ];
     };

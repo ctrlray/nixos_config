@@ -4,6 +4,7 @@
   imports =
     [ 
       ./hardware-configuration.nix
+      ./modules
     ];
 
   # Bootloader.
@@ -45,35 +46,10 @@ services.xserver = {
 # Ly
 services.displayManager.ly.enable = true;
 
-# Nvidia drivers
-hardware.graphics.enable = true;
-services.xserver.videoDrivers = [ "nvidia" ];
-hardware.nvidia = {
-	open = false;
-	branch = "legacy_580";
-	forceFullCompositionPipeline = true;
-	};
-
 # Configure keymap in X11
 services.xserver.xkb = {
 	layout = "de";
 	variant = "";
-	};
-
-# Configure console keymap
-console.keyMap = "de";
-
-# Enable CUPS to print documents.
-services.printing.enable = true;
-
-# Enable sound with pipewire.
-services.pulseaudio.enable = false;
-security.rtkit.enable = true;
-services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
 	};
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
@@ -88,26 +64,6 @@ services.pipewire = {
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
-
-  # List packages installed in system profile. To search, run:
-  environment.systemPackages = with pkgs; [
- 	neovim
-	btop
-	fastfetch
-	git
-	keepassxc
-	kitty
-	rofi
-	feh
-	dunst
-	librewolf
-	mpv
-	yt-dlp
-	pavucontrol
-	alsa-utils
-	chromium
-	posy-cursors
-  ];
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
@@ -134,22 +90,16 @@ services.picom = {
 # Font
 fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
-# Mouse cursor
-environment.variables = {
-	XCURSOR_THEME = "Posy_Cursor";
-	XCURSOR_SIZE  = "48";
-};
-
-# Turn off mouse accel
-services.libinput = {
-  enable = true;
-  mouse = {
-    accelProfile = "flat";
-    accelSpeed = "0";
-  };
-};
-
 # Flakes
 nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+# Aliases
+environment.shellAliases = { 
+	rebuild = "git -C /etc/nixos add -A && sudo nixos-rebuild switch --flake /etc/nixos#nixos";
+	vim = "nvim";
+};
+
+# dconf for dark theme
+programs.dconf.enable = true;
 
 }

@@ -1,0 +1,12 @@
+{ config, pkgs, ... }:
+
+{
+# Nvidia drivers
+hardware.graphics.enable = true;
+services.xserver.videoDrivers = [ "nvidia" ];
+hardware.nvidia = {
+	open = false;
+	branch = "legacy_580";
+	forceFullCompositionPipeline = true;
+	};
+}

@@ -29,6 +29,7 @@
 	yad
 	joplin-desktop
 	signal-desktop
+	telegram-desktop
   ];
 # Ly
 services.displayManager.ly.enable = true;

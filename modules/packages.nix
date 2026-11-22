@@ -16,9 +16,10 @@
 	yt-dlp
 	pavucontrol
 	alsa-utils
-	chromium
+	ungoogled-chromium
 	posy-cursors
 	mupdf
 	flameshot
+	vscodium
   ];
 }

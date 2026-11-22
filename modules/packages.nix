@@ -27,6 +27,8 @@
 	gsimplecal
 	gammastep
 	yad
+	joplin-desktop
+	signal-desktop
   ];
 # Ly
 services.displayManager.ly.enable = true;

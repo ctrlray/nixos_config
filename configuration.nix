@@ -72,4 +72,5 @@ environment.shellAliases = {
 
 # i2c for ddcutil/change monitor brightness
 hardware.i2c.enable = true;
+
 }

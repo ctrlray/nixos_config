@@ -37,15 +37,6 @@
     LC_TIME = "de_DE.UTF-8";
   };
 
-# Enable Qtile
-services.xserver = {
-	enable = true;
-	windowManager.qtile.enable = true;
-};
-
-# Ly
-services.displayManager.ly.enable = true;
-
 # Configure keymap in X11
 services.xserver.xkb = {
 	layout = "de";
@@ -59,9 +50,6 @@ services.xserver.xkb = {
     extraGroups = [ "networkmanager" "wheel" ];
   };
 
-  # Install firefox.
-  programs.firefox.enable = true;
-
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -73,23 +61,6 @@ services.xserver.xkb = {
 
 system.stateVersion = "26.05"; 
 
-# Picom
-services.picom = {
-    enable = true;
-    backend = "glx";
-    vSync = true;
-    shadow = true;
-    shadowOpacity = 0.5;
-    settings = {
-      corner-radius = 0;
-      shadow-radius = 14;
-      shadow-color = "#8b5cf6";
-    };
-  };
-
-# Font
-fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
-
 # Flakes
 nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -98,8 +69,5 @@ environment.shellAliases = {
 	rebuild = "git -C /etc/nixos add -A && sudo nixos-rebuild switch --flake /etc/nixos#nixos";
 	vim = "nvim";
 };
-
-# dconf for dark theme
-programs.dconf.enable = true;
 
 }

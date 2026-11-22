@@ -21,5 +21,42 @@
 	mupdf
 	flameshot
 	vscodium
+	firefox
+	clipmenu
   ];
+# Ly
+services.displayManager.ly.enable = true;
+
+# Qtile
+services.xserver = {
+	enable = true;
+	windowManager.qtile.enable = true;
+};
+
+# Clipmenu
+services.clipmenu = {
+	enable = true;
+	package = pkgs.clipmenu;
+};
+
+# Picom
+services.picom = {
+    enable = true;
+    backend = "glx";
+    vSync = true;
+    shadow = true;
+    shadowOpacity = 0.5;
+    settings = {
+      corner-radius = 0;
+      shadow-radius = 14;
+      shadow-color = "#8b5cf6";
+    };
+  };
+
+# Font
+fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+
+# dconf (for dark theme)
+programs.dconf.enable = true;
+
 }

@@ -23,6 +23,10 @@
 	vscodium
 	firefox
 	clipmenu
+	ddcutil
+	gsimplecal
+	gammastep
+	yad
   ];
 # Ly
 services.displayManager.ly.enable = true;

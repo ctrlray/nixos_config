@@ -47,7 +47,7 @@ services.xserver.xkb = {
   users.users."eray" = {
     isNormalUser = true;
     description = "eray";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "i2c" ];
   };
 
   # Allow unfree packages
@@ -70,4 +70,6 @@ environment.shellAliases = {
 	vim = "nvim";
 };
 
+# i2c for ddcutil/change monitor brightness
+hardware.i2c.enable = true;
 }

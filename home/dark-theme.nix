@@ -16,10 +16,10 @@
   };
 
   qt = {
-  enable = true;
-  platformTheme.name = "adwaita";   # Qt follows the GTK theme
-  style.name = "adwaita-dark";
-  style.package = [pkgs.adwaita-qt pkgs.adwaita-qt6];
+  	enable = true;
+  	platformTheme.name = "adwaita";   # Qt follows the GTK theme
+  	style.name = "adwaita-dark";
+  	style.package = [pkgs.adwaita-qt pkgs.adwaita-qt6];
   };
 
   dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";

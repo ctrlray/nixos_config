@@ -17,7 +17,6 @@
 	pavucontrol
 	alsa-utils
 	ungoogled-chromium
-	posy-cursors
 	mupdf
 	flameshot
 	vscodium
@@ -31,6 +30,14 @@
 	signal-desktop
 	telegram-desktop
 	python314
+	libreoffice
+	anki-bin
+	_7zz
+	stretchly
+	thunderbird
+	gimp
+
+
   ];
 # Ly
 services.displayManager.ly.enable = true;

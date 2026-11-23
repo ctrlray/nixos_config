@@ -30,6 +30,7 @@
 	joplin-desktop
 	signal-desktop
 	telegram-desktop
+	python314
   ];
 # Ly
 services.displayManager.ly.enable = true;
@@ -60,7 +61,7 @@ services.picom = {
     };
   };
 
-# Font
+# Jetbrains Mono Font
 fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
 # dconf (for dark theme)

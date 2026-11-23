@@ -7,7 +7,7 @@
       ./modules
     ];
 
-  # Bootloader.
+  # Bootloader. small test change
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
@@ -72,5 +72,9 @@ environment.shellAliases = {
 
 # i2c for ddcutil/change monitor brightness
 hardware.i2c.enable = true;
+
+# Authentication keyring
+services.gnome.gnome-keyring.enable = true;
+security.pam.services.ly.enableGnomeKeyring = true;
 
 }

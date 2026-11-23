@@ -11,4 +11,10 @@ programs.ssh = {
     };
   };
 
+programs.bash = {
+  enable = true;
+  initExtra = ''
+    export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent"
+  '';
+};
 }

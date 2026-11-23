@@ -36,8 +36,10 @@
 	stretchly
 	thunderbird
 	gimp
-
-
+	vulnix
+	rustc
+	gcc
+	rustup
   ];
 # Ly
 services.displayManager.ly.enable = true;

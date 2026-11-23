@@ -7,6 +7,7 @@ programs.ssh = {
     enable = true;
     matchBlocks."codeberg.org" = {
       identityFile = "~/.ssh/id_ed25519_codeberg";
+      identitiesOnly = true;
       addKeysToAgent = "4h";
     };
   };

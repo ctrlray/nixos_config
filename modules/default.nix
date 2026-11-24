@@ -4,6 +4,6 @@
 {
 imports = [
 	./system-hardware
-	./packages.nix
+	./system-software
 	];
 }

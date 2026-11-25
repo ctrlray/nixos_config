@@ -83,4 +83,7 @@ programs.direnv = {
   nix-direnv.enable = true;
 };
 
+# OpenRGB
+services.hardware.openrgb.enable = true;
+
 }

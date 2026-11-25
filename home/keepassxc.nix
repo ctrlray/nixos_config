@@ -6,7 +6,14 @@ programs.keepassxc = {
 	package = pkgs.keepassxc;
 	settings = {
 		Browser = {Enabled = true;};	
-		GUI = {ApplicationTheme = "dark";};
+		GUI = {
+			ApplicationTheme = "dark";
+			FontSizeOffset = 3;
+			};
+		Security = {
+			ClearClipboard = true;
+			ClearClipboardTimeout= 30;
+			};
 	};
 };
 

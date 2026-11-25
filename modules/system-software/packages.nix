@@ -30,6 +30,7 @@
 	signal-desktop
 	telegram-desktop
 	python314
+	python314Packages.pip
 	libreoffice
 	anki-bin
 	_7zz
@@ -75,5 +76,11 @@ fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
 # dconf (for dark theme)
 programs.dconf.enable = true;
+
+# direnv
+programs.direnv = {
+  enable = true;
+  nix-direnv.enable = true;
+};
 
 }

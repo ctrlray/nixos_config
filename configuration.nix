@@ -77,4 +77,6 @@ hardware.i2c.enable = true;
 services.gnome.gnome-keyring.enable = true;
 security.pam.services.ly.enableGnomeKeyring = true;
 
+# Localsend
+programs.localsend.enable = true;
 }

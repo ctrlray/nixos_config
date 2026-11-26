@@ -67,7 +67,6 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
 # Aliases
 environment.shellAliases = { 
 	rebuild = "git -C /etc/nixos add -A && sudo nixos-rebuild switch --flake /etc/nixos#nixos";
-	vim = "nvim";
 };
 
 # i2c for ddcutil/change monitor brightness

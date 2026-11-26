@@ -85,4 +85,10 @@ programs.direnv = {
 # OpenRGB
 services.hardware.openrgb.enable = true;
 
+# i2c for ddcutil/change monitor brightness
+hardware.i2c.enable = true;
+
+# Localsend
+programs.localsend.enable = true;
+
 }

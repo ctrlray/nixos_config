@@ -8,5 +8,9 @@ programs.fish = {
     interactiveShellInit = ''
         set fish_greeting
     '';
+    functions.zat = ''
+      setsid zathura $argv >/dev/null 2>&1 &
+      disown
+    '';
   };
 }

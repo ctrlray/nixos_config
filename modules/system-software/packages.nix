@@ -16,7 +16,6 @@
 	pavucontrol
 	alsa-utils
 	ungoogled-chromium
-	mupdf
 	flameshot
 	vscodium
 	firefox
@@ -40,6 +39,7 @@
 	rustc
 	gcc
 	rustup
+    #gromit-mpx # for drawing on screen
   ];
 # Ly
 services.displayManager.ly.enable = true;

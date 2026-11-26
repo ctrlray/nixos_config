@@ -9,6 +9,7 @@
 	./mouse-pointer.nix
 	./neovim.nix
   ./fish.nix
+  ./zathura.nix
 	];
 
 home.stateVersion = "26.05";  # set to your install-time release and never change it

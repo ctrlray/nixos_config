@@ -20,4 +20,15 @@
       };
     };
   };
+  home.packages = with pkgs; [
+    xclip
+    ripgrep
+    fd
+    lazygit
+    statix
+    nil
+    nixfmt
+    #gcc
+  ];
+
 }

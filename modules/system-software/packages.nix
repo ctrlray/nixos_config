@@ -6,8 +6,6 @@
 	fastfetch
 	git
 	keepassxc
-	kitty
-	rofi
 	feh
 	dunst
 	librewolf

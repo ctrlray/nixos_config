@@ -37,12 +37,6 @@
     LC_TIME = "de_DE.UTF-8";
   };
 
-# Configure keymap in X11
-services.xserver.xkb = {
-	layout = "de";
-	variant = "";
-	};
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."eray" = {
     isNormalUser = true;
@@ -52,12 +46,6 @@ services.xserver.xkb = {
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
 
 system.stateVersion = "26.05"; 
 
@@ -69,13 +57,8 @@ environment.shellAliases = {
 	rebuild = "git -C /etc/nixos add -A && sudo nixos-rebuild switch --flake /etc/nixos#nixos";
 };
 
-# i2c for ddcutil/change monitor brightness
-hardware.i2c.enable = true;
-
 # Authentication keyring
 services.gnome.gnome-keyring.enable = true;
 security.pam.services.ly.enableGnomeKeyring = true;
 
-# Localsend
-programs.localsend.enable = true;
 }

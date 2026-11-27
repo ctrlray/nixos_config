@@ -39,6 +39,7 @@
 	rustc
 	gcc
 	rustup
+  obs-studio
     #gromit-mpx # for drawing on screen
   ];
 # Ly

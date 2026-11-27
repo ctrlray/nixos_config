@@ -8,5 +8,7 @@ hardware.nvidia = {
 	open = false;
 	branch = "legacy_580";
 	forceFullCompositionPipeline = true;
+  powerManagement.enable = true;
+  modesetting.enable = true;
 	};
 }

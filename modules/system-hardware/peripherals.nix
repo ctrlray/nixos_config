@@ -14,6 +14,12 @@ services.pipewire = {
 # Configure console keymap
 console.keyMap = "de";
 
+# Configure keymap in X11
+services.xserver.xkb = {
+	layout = "de";
+	variant = "";
+	};
+
 # Turn off mouse accel
 services.libinput = {
   enable = true;

@@ -28,7 +28,6 @@
     statix
     nil
     nixfmt
-    #gcc
   ];
 
 }

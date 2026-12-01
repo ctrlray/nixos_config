@@ -27,7 +27,6 @@
 	telegram-desktop
 	python314
 	python314Packages.pip
-	libreoffice
 	anki-bin
 	_7zz
 	stretchly
@@ -38,6 +37,8 @@
 	gcc
 	rustup
   obs-studio
+  photocraft
+  onlyoffice-desktopeditors
     #gromit-mpx # for drawing on screen
   ];
 # Ly
@@ -54,10 +55,12 @@ services.clipmenu = {
 	enable = true;
 	package = pkgs.clipmenu;
 };
+systemd.user.services.clipmenu.environment.CM_SELECTIONS = "clipboard";
 
 # Picom
 services.picom = {
     enable = true;
+    package = pkgs.picom-pijulius; # fork with animations
     backend = "glx";
     vSync = true;
     shadow = true;
@@ -66,6 +69,17 @@ services.picom = {
       corner-radius = 0;
       shadow-radius = 14;
       shadow-color = "#8b5cf6";
+      # pijulius stuff following:
+      animations = true;
+      animation-stiffness = 100.0;      # higher = faster
+      animation-dampening = 15.0;       # higher = less bounce
+      animation-window-mass = 1.0;      # lower = snappier
+      animation-clamping = true;        
+      animation-for-open-window = "fly-in";
+      animation-for-unmap-window = "zoom";   # close animation, delete this line if you only want open
+      fade = true;
+      fadeDelta = 8;
+      fadeSteps = [ 0.05 0.06];
     };
   };
 

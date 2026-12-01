@@ -6,12 +6,12 @@
 	./gsimplecal.nix
 	./ssh-agent.nix
 	./mpv.nix
-	./mouse-pointer.nix
 	./neovim.nix
   ./fish.nix
   ./zathura.nix
   ./kitty.nix
   ./rofi.nix
+  ./mouse-cursors
 	];
 
 home.stateVersion = "26.05";  # set to your install-time release and never change it

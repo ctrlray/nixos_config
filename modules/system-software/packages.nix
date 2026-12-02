@@ -104,4 +104,9 @@ hardware.i2c.enable = true;
 # Localsend
 programs.localsend.enable = true;
 
+xdg.portal = {
+  enable = true;
+  extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  config.common.default = "gtk";
+};
 }

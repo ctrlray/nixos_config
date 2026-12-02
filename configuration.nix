@@ -1,20 +1,19 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ 
-      ./hardware-configuration.nix
-      ./modules
-    ];
+  imports = [
+    ./hardware-configuration.nix
+    ./modules
+  ];
 
-  # Bootloader. 
+  # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  networking.hostName = "nixos"; 
+  networking.hostName = "nixos";
 
   # Enable networking
   networking.networkmanager.enable = true;
@@ -41,24 +40,33 @@
   users.users."eray" = {
     isNormalUser = true;
     description = "eray";
-    extraGroups = [ "networkmanager" "wheel" "i2c" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "i2c"
+    ];
   };
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-system.stateVersion = "26.05"; 
+  system.stateVersion = "26.05";
 
-# Flakes
-nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  # Flakes
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
-# Aliases
-environment.shellAliases = { 
-	rebuild = "git -C /etc/nixos add -A && sudo nixos-rebuild switch --flake /etc/nixos#nixos";
-};
+  # Aliases
+  environment.shellAliases = {
+    rebuild = "git -C /etc/nixos add -A && sudo nixos-rebuild switch --flake /etc/nixos#nixos";
+    share-on = "systemctl --user start sunshine";
+    share-off = "systemctl --user stop sunshine";
+  };
 
-# Authentication keyring
-services.gnome.gnome-keyring.enable = true;
-security.pam.services.ly.enableGnomeKeyring = true;
+  # Authentication keyring
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.ly.enableGnomeKeyring = true;
 
 }

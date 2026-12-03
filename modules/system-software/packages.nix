@@ -114,10 +114,10 @@
   };
 
   # Sunshine for sharing screen and audio
-  services.sunshine = {
-    enable = true;
-    autoStart = false;
-    capSysAdmin = true;
-    openFirewall = true;
-  };
+  #services.sunshine = {
+  #  enable = true;
+  #  autoStart = false;
+  #  capSysAdmin = true;
+  #  openFirewall = true;
+  #};
 }

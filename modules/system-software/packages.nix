@@ -39,6 +39,7 @@
     obs-studio
     photocraft
     onlyoffice-desktopeditors
+    zola
     #gromit-mpx # for drawing on screen
   ];
   # Ly

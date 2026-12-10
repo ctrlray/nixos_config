@@ -1,9 +1,9 @@
-
 { ... }:
 
 {
-imports = [
-	./system-hardware
-	./system-software
-	];
+  imports = [
+    ./system-hardware
+    ./system-software
+    ./wm
+  ];
 }

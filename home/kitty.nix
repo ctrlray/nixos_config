@@ -7,7 +7,7 @@
     font = {
       name = "JetBrainsMono Nerd Font";
       package = pkgs.nerd-fonts.jetbrains-mono;
-      size = 16;
+      size = 18;
     };
 
     settings = {

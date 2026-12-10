@@ -32,14 +32,15 @@
     stretchly
     thunderbird
     gimp
-    vulnix
     rustc
     gcc
     rustup
     obs-studio
     photocraft
     onlyoffice-desktopeditors
-    zola
+    qutebrowser
+    ffmpeg
+    tree
     #gromit-mpx # for drawing on screen
   ];
   # Ly

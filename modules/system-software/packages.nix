@@ -6,7 +6,6 @@
     fastfetch
     git
     keepassxc
-    feh
     dunst
     librewolf
     mpv
@@ -17,7 +16,6 @@
     flameshot
     vscodium
     firefox
-    clipmenu
     ddcutil
     gsimplecal
     gammastep
@@ -46,47 +44,9 @@
   # Ly
   services.displayManager.ly.enable = true;
 
-  # Qtile
-  services.xserver = {
-    enable = true;
-    windowManager.qtile.enable = true;
-  };
-
-  # Clipmenu
-  services.clipmenu = {
-    enable = true;
-    package = pkgs.clipmenu;
-  };
-  systemd.user.services.clipmenu.environment.CM_SELECTIONS = "clipboard";
-
-  # Picom
-  services.picom = {
-    enable = true;
-    package = pkgs.picom-pijulius; # fork with animations
-    backend = "glx";
-    vSync = true;
-    shadow = true;
-    shadowOpacity = 0.5;
-    settings = {
-      corner-radius = 0;
-      shadow-radius = 14;
-      shadow-color = "#8b5cf6";
-      # pijulius stuff following:
-      animations = true;
-      animation-stiffness = 100.0; # higher = faster
-      animation-dampening = 15.0; # higher = less bounce
-      animation-window-mass = 1.0; # lower = snappier
-      animation-clamping = true;
-      animation-for-open-window = "fly-in";
-      animation-for-unmap-window = "zoom"; # close animation, delete this line if you only want open
-      fade = true;
-      fadeDelta = 8;
-      fadeSteps = [
-        0.05
-        0.06
-      ];
-    };
-  };
+  # NOTE: anything that belongs to one specific window manager (qtile's X11
+  # tools like picom, clipmenu, feh, i3lock, ...) lives in modules/wm/<wm>.nix.
+  # This file is only for things that every WM should have.
 
   # Jetbrains Mono Font
   fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];

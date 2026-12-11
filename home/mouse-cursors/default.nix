@@ -1,11 +1,8 @@
-{pkgs, ... }: 
- 
-{ imports = [
-  ./mouse-pointer.nix
-	];
+{ pkgs, ... }:
 
-home.stateVersion = "26.05";  # set to your install-time release and never change it
-
-programs.git.enable = true;
+{
+  imports = [
+    ./mouse-pointer.nix
+  ];
 
 }

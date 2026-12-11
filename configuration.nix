@@ -1,4 +1,9 @@
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   imports = [
@@ -10,15 +15,18 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Use latest kernel.
+  # Kernel
   #boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.kernelPackages =
-  (import inputs.nixpkgs-kernel {
-    system = pkgs.stdenv.hostPlatform.system;
-    config.allowUnfree = true;
-  }).linuxKernel.packages.linux_7_3;
+    (import inputs.nixpkgs-kernel {
+      system = pkgs.stdenv.hostPlatform.system;
+      config.allowUnfree = true;
+    }).linuxKernel.packages.linux_7_3;
 
   networking.hostName = "nixos";
+
+  # Window manager: "qtile" or "mango" (see modules/wm/default.nix)
+  my.wm = "qtile";
 
   # Enable networking
   networking.networkmanager.enable = true;

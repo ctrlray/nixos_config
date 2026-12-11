@@ -1,3 +1,14 @@
+# Window manager switch.
+#
+# Pick ONE window manager in configuration.nix:   my.wm = "mango";
+# Every WM has its own system file here (modules/wm/<name>.nix) and its own
+# Home Manager file (home/wm/<name>.nix). Each file only switches itself on
+# when my.wm matches its name, so all the other WMs stay dormant in the repo.
+#
+# Adding a new WM (e.g. hyprland):
+#   1. add "hyprland" to the enum below
+#   2. create modules/wm/hyprland.nix and home/wm/hyprland.nix (copy mango's)
+#   3. add one import line to this file and one to home/wm/default.nix
 { lib, ... }:
 {
   imports = [
@@ -10,6 +21,6 @@
       "qtile"
       "mango"
     ];
-    default = "qtile";
+    description = "Which window manager is active. One at a time.";
   };
 }

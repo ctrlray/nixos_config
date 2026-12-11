@@ -18,6 +18,8 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
+          # existing files in the way get renamed to *.bak instead of failing the build
+          home-manager.backupFileExtension = "bak";
           home-manager.users.eray= import ./home;
 	  home-manager.extraSpecialArgs = { inherit inputs; };
         }

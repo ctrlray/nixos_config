@@ -11,6 +11,9 @@
   programs.lazyvim = {
     enable = true;
 
+    # Shared lua config (options, ruff). WM-specific theme is added in home/wm/<wm>.nix
+    configFiles = ../dotfiles/nvim;
+
     extras = {
       lang.nix.enable = true;
       lang.python = {

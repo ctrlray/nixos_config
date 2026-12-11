@@ -15,27 +15,5 @@ xdg.configFile."gsimplecal/config".text = ''
   mainwindow_yoffset = 0
 '';
 
-gtk.gtk3.extraCss = ''
-  calendar {
-    background-color: #171325;
-    color: #e6e6ef;
-    border: 2px solid #8b5cf6;
-    border-radius: 6px;
-    padding: 6px;
-  }
-  calendar:selected {
-    background-color: #8b5cf6;
-    color: #171325;
-    border-radius: 4px;
-  }
-  calendar.header { color: #c4b5fd; }
-  calendar.highlight { color: #c4b5fd; }
-  calendar:indeterminate { color: #6f6788; }
-  calendar button {
-    background: #221b38;
-    color: #e6e6ef;
-    border: none;
-  }
-  calendar button:hover { background: #6d28d9; }
-'';
+# Calendar colours (gtk3 css): home/rice/theme.nix
 }

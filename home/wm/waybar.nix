@@ -23,18 +23,6 @@ let
     # hyprland = "hyprland/workspaces";
   };
 
-  # Colours: same palette as the qtile bar
-  c = {
-    bg = "#171325";
-    surface = "#221b38";
-    deep = "#6d28d9";
-    purple = "#8b5cf6";
-    light = "#c4b5fd";
-    fg = "#e6e6ef";
-    alert = "#f59e0b";
-    dim = "#6f6788";
-  };
-
   # --- Monitor brightness over DDC (port of dotfiles/qtile/ddc_brightness.py) ---
   # The value is cached in $XDG_RUNTIME_DIR, because ddcutil is slow (~1s).
   # Like the qtile widget, it only re-reads the monitor after a re-login.
@@ -196,54 +184,7 @@ in
         };
       };
 
-      style = ''
-        * {
-          font-family: "JetBrainsMono Nerd Font";
-          font-weight: bold;
-          font-size: 20px;
-          min-height: 0;
-          border: none;
-          border-radius: 0;
-        }
-
-        window#waybar {
-          background: ${c.bg};
-          color: ${c.fg};
-          border-bottom: 2px solid ${c.purple};
-        }
-
-        tooltip {
-          background: ${c.bg};
-          border: 2px solid ${c.purple};
-        }
-        tooltip label { color: ${c.fg}; }
-
-        #workspaces button {
-          padding: 0 10px;
-          color: ${c.fg};
-          background: transparent;
-          box-shadow: none;
-          text-shadow: none;
-        }
-        #workspaces button.empty { color: ${c.dim}; }
-        #workspaces button.active { background: ${c.purple}; color: ${c.fg}; }
-        #workspaces button.urgent { background: ${c.alert}; color: ${c.bg}; }
-        #workspaces button.overview { background: ${c.deep}; color: ${c.fg}; }
-
-        #clock { color: ${c.fg}; }
-
-        #tray,
-        #custom-nightlight,
-        #custom-brightness,
-        #wireplumber {
-          padding: 0 14px;
-          border-left: 2px solid ${c.deep};
-        }
-        #custom-nightlight,
-        #custom-brightness,
-        #wireplumber { color: ${c.light}; }
-        #wireplumber.muted { color: ${c.dim}; }
-      '';
+      # Colours/look come from the active rice (home/rice/), not from here
     };
   };
 }

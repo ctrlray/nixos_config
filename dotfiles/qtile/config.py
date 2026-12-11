@@ -17,17 +17,19 @@ NIGHTLIGHT = os.path.expanduser("~/.config/qtile/nightlight.py")
 mod = "mod4"
 terminal = "kitty"
 
-# Colors
+# Colors: come from the active rice (generated into rice.py by home/wm/qtile.nix).
+# The keys keep their old names, only the values change with the rice.
+from rice import palette as P
 
 C = {
-    "bg":      "#171325",
-    "surface": "#221b38",
-    "deep":    "#6d28d9",
-    "purple":  "#8b5cf6",
-    "light":   "#c4b5fd",
-    "fg":      "#e6e6ef",
-    "alert":   "#f59e0b",   # urgent windows: amber instead of red
-    "dim":     "#6f6788",   # inactive workspaces / unfocused borders
+    "bg":      P["bg"],
+    "surface": P["surface"],
+    "deep":    P["deep"],
+    "purple":  P["accent"],
+    "light":   P["accent2"],
+    "fg":      P["text"],
+    "alert":   P["alert"],   # urgent windows: amber instead of red
+    "dim":     P["dim"],     # inactive workspaces / unfocused borders
 }
 
 keys = [
@@ -157,6 +159,7 @@ screens = [
                     fontsize=20,
                     highlight_method="block",
                     this_current_screen_border=C["purple"],
+                    block_highlight_text_color=P["onAccent"],
                     active=C["fg"],
                     inactive=C["dim"],
                     urgent_border=C["alert"],
@@ -294,7 +297,7 @@ idle_inhibitors = []  # type: list
 def autostart():
     nightlight_reset() 
     subprocess.Popen(["picom", "-b"])
-    subprocess.Popen(["feh", "--bg-fill", os.path.expanduser("~/Pictures/wall.jpg")])
+    subprocess.Popen(["set-wallpaper"])  # ~/Pictures/wallpaper-<rice>.(png|jpg|jpeg)
     subprocess.Popen(["dunst"])
     subprocess.Popen(["openrgb"])
 

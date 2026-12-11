@@ -1,0 +1,53 @@
+# Rices: the *look* of everything (kitty, waybar, rofi, fuzzel, neovim, zathura,
+# window borders, ...). A rice is just a colour palette in home/rice/palettes/<name>.nix;
+# home/rice/theme.nix applies the active palette to every program.
+#
+# Which rice is used:
+#   - every WM has a default (home/wm/<wm>.nix: my.rice.name = lib.mkDefault "...")
+#   - to use another one with any WM, set in configuration.nix:   my.rice = "nordic";
+#     (leave it out / null = the WM's default)
+#
+# Adding a rice:
+#   1. copy home/rice/palettes/nordic.nix to palettes/<name>.nix and recolour it
+#      (it shows up automatically, nothing to register)
+#   2. copy dotfiles/nvim-themes/nordic to dotfiles/nvim-themes/<name> (neovim syntax
+#      colours are the one thing that is per rice, not generated)
+#   3. optional: wallpaper at ~/Pictures/wallpaper-<name>.png (see home/wm/wallpaper.nix)
+#
+# Palette keys (all #rrggbb): base bg surface overlay deep dim text accent accent2
+# onAccent alert, the 16 terminal colours (black..white, brightBlack..brightWhite) and
+# the optional launcherText.
+{
+  config,
+  osConfig,
+  lib,
+  ...
+}:
+let
+  dir = ./palettes;
+  files = lib.filterAttrs (f: t: t == "regular" && lib.hasSuffix ".nix" f) (builtins.readDir dir);
+  palettes = lib.mapAttrs' (
+    f: _: lib.nameValuePair (lib.removeSuffix ".nix" f) (import (dir + "/${f}"))
+  ) files;
+in
+{
+  imports = [ ./theme.nix ];
+
+  options.my.rice = {
+    name = lib.mkOption {
+      type = lib.types.enum (lib.attrNames palettes);
+      description = "Active rice. Defaults come from the WM files; override with my.rice in configuration.nix.";
+    };
+
+    palette = lib.mkOption {
+      type = lib.types.attrsOf lib.types.str;
+      description = "Colours of the active rice as #rrggbb. Read by theme.nix and by the WM files (borders etc.).";
+    };
+  };
+
+  config = {
+    # normal priority beats the WM's mkDefault
+    my.rice.name = lib.mkIf (osConfig.my.rice != null) osConfig.my.rice;
+    my.rice.palette = palettes.${config.my.rice.name};
+  };
+}

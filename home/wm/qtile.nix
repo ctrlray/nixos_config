@@ -1,6 +1,7 @@
 # Home Manager side of Qtile. Active only when my.wm = "qtile".
 # The qtile config itself is a plain folder in dotfiles/qtile, only linked here.
 {
+  config,
   osConfig,
   lib,
   pkgs,
@@ -8,17 +9,33 @@
 }:
 {
   config = lib.mkIf (osConfig.my.wm == "qtile") {
-    # Qtile config (plain python, not rewritten in Nix)
-    xdg.configFile."qtile".source = ../../dotfiles/qtile;
+    # Default look for this WM (home/rice/). Override with my.rice in configuration.nix
+    my.rice.name = lib.mkDefault "ultraviolet";
 
-    # Neovim colors that match the qtile rice (other WMs use LazyVim's default)
-    programs.lazyvim.plugins.colorscheme = builtins.readFile ../../dotfiles/nvim-themes/qtile/colorscheme.lua;
+    # Qtile config (plain python, not rewritten in Nix).
+    # recursive = real folder with linked files, so rice.py can sit next to them.
+    xdg.configFile."qtile" = {
+      source = ../../dotfiles/qtile;
+      recursive = true;
+    };
 
-    # Rofi for qtile
+    # Colours of the active rice for config.py / capslock_indicator.py (from home/rice/)
+    xdg.configFile."qtile/rice.py".text =
+      let
+        p = config.my.rice.palette;
+      in
+      ''
+        # Generated from home/rice/ (palette). Edit the rice, not this file.
+        name = "${config.my.rice.name}"
+        palette = {
+        ${lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: "    \"${k}\": \"${v}\",") p)}
+        }
+      '';
+
+    # Rofi for qtile (its theme comes from the rice)
     programs.rofi = {
       enable = true;
       font = "JetBrainsMono Nerd Font 20";
-      theme = ./qtile/rofi-theme.rasi;
 
       extraConfig = {
         modi = "drun,run";
@@ -44,44 +61,8 @@
         window_padding_width = 12;
         background_opacity = 0.92;
         cursor_shape = "beam";
-        cursor = "#c47bff";
         confirm_os_window_close = 0;
         enable_audio_bell = false;
-
-        foreground = "#d4d4dc";
-        background = "#0a0a0f";
-        selection_foreground = "#0a0a0f";
-        selection_background = "#a78bfa";
-
-        # black
-        color0 = "#14111f";
-        color8 = "#4a4a5a";
-        # red
-        color1 = "#e11d48";
-        color9 = "#fb7185";
-        # green (violet tones keep the palette tight)
-        color2 = "#c47bff";
-        color10 = "#7c3aed";
-        # yellow
-        color3 = "#a78bfa";
-        color11 = "#c4b5fd";
-        # blue
-        color4 = "#8067fb";
-        color12 = "#c4b5fd";
-        # magenta
-        color5 = "#c084fc";
-        color13 = "#d8b4fe";
-        # cyan
-        color6 = "#22d3ee";
-        color14 = "#67e8f9";
-        # white
-        color7 = "#dcd5d4";
-        color15 = "#ffffff";
-
-        active_tab_foreground = "#0a0a0f";
-        active_tab_background = "#7c3aed";
-        inactive_tab_foreground = "#d4d4dc";
-        inactive_tab_background = "#14111f";
       };
     };
   };

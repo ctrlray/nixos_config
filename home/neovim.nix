@@ -11,7 +11,7 @@
   programs.lazyvim = {
     enable = true;
 
-    # Shared lua config (options, ruff). WM-specific theme is added in home/wm/<wm>.nix
+    # Shared lua config (options, ruff). The colourscheme comes from the rice (home/rice/theme.nix)
     configFiles = ../dotfiles/nvim;
 
     extras = {

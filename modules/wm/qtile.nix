@@ -5,6 +5,10 @@
   pkgs,
   ...
 }:
+let
+  # colours of the active rice (palette lives in the Home Manager config)
+  rice = config.home-manager.users.eray.my.rice.palette;
+in
 {
   config = lib.mkIf (config.my.wm == "qtile") {
     services.xserver = {
@@ -33,7 +37,7 @@
       settings = {
         corner-radius = 0;
         shadow-radius = 14;
-        shadow-color = "#8b5cf6";
+        shadow-color = rice.accent;
         # pijulius stuff following:
         animations = true;
         animation-stiffness = 100.0; # higher = faster
@@ -55,7 +59,7 @@
     programs.xss-lock = {
       enable = true;
       extraOptions = [ "--transfer-sleep-lock" ];
-      lockerCommand = "${pkgs.i3lock}/bin/i3lock --nofork --color=2a1a4a";
+      lockerCommand = "${pkgs.i3lock}/bin/i3lock --nofork --color=${lib.removePrefix "#" rice.overlay}";
     };
 
     services.xserver.serverFlagsSection = ''

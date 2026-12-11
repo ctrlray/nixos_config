@@ -23,4 +23,12 @@
     ];
     description = "Which window manager is active. One at a time.";
   };
+
+  # Look (colours of every program): null = the WM's own default.
+  # Available rices = files in home/rice/palettes/ (see home/rice/default.nix)
+  options.my.rice = lib.mkOption {
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+    description = "Rice (colour scheme) to use with the active WM. null = the WM's default.";
+  };
 }

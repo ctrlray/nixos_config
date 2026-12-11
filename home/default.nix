@@ -3,6 +3,7 @@
 {
   imports = [
     ./mouse-cursors
+    ./rice
     ./wm
     ./keepassxc.nix
     ./dark-theme.nix

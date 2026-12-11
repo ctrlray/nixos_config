@@ -19,7 +19,7 @@ terminal = "kitty"
 
 # Colors: come from the active rice (generated into rice.py by home/wm/qtile.nix).
 # The keys keep their old names, only the values change with the rice.
-from rice import palette as P
+from rice import palette as P, cursor_theme, cursor_size
 
 C = {
     "bg":      P["bg"],
@@ -286,9 +286,10 @@ auto_minimize = True
 # When using the Wayland backend, this can be used to configure input devices.
 wl_input_rules = None
 
-# xcursor theme (string or None) and size (integer) for Wayland backend
-wl_xcursor_theme = None
-wl_xcursor_size = 24
+# xcursor theme (string or None) and size (integer) for Wayland backend.
+# On X11 the cursor comes from the session (XCURSOR_THEME / Xresources), not from here.
+wl_xcursor_theme = cursor_theme
+wl_xcursor_size = cursor_size
 
 idle_timers = []  # type: list
 idle_inhibitors = []  # type: list

@@ -29,6 +29,9 @@ in
       overlay_color=${mc p.accent2 "ff"}
       drop_color=${mc p.accent "55"}
       split_color=${mc p.alert "ff"}
+
+      cursor_theme=${config.home.pointerCursor.name}
+      cursor_size=${toString config.home.pointerCursor.size}
     '';
 
     # Mango config (keybinds, appearance, autostart). Edit it in

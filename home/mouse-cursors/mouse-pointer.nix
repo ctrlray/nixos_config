@@ -18,7 +18,7 @@ let
   fromRice = {
     edge = p.base;
     inside = p.text;
-    light = p.accent2;
+    light = p.accent;
     main = p.accent;
     deep = p.deep;
   };
@@ -26,16 +26,16 @@ let
   palettes = {
     ultraviolet = {
       edge = "#080510";
-      inside = "#ffffff";
-      light = "#e2bdff";
+      inside = "#f1e4ff";
+      light = "#c47bff";
       main = "#c47bff";
       shade = "#9854de";
       deep = "#58378a";
     };
     nordic = {
       edge = "#141923";
-      inside = p.text;
-      light = p.accent2;
+      inside = "#d3deef";
+      light = p.accent;
       main = p.accent;
       shade = "#6089bd";
       deep = p.deep;

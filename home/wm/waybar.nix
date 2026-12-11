@@ -102,6 +102,20 @@ let
         ;;
       up)   apply $(( cur + step )) ;;
       down) apply $(( cur - step )) ;;
+      slider)
+        # Second right-click closes the slider again
+        ${pkgs.procps}/bin/pkill -f "yad.*Night light" && exit 0
+        # Apply only the newest value: wait briefly for further slider
+        # events, because every apply restarts gammastep
+        while read -r line; do
+          while read -r -t 0.15 next; do line=$next; done
+          apply "''${line%%.*}"
+        done < <(${pkgs.yad}/bin/yad --scale --title="Night light" \
+          --text="Color temperature (K)" \
+          --min-value=$min --max-value=$max --step=100 \
+          --value="$cur" --print-partial --fixed --width=350 \
+          --button=Close:0)
+        ;;
       *)
         if [ "$cur" -ge $max ]; then echo "󰖙 off"; else echo "󰖔 ''${cur}K"; fi
         ;;
@@ -158,6 +172,7 @@ in
           interval = "once";
           signal = 9;
           on-click = "${nightlight} toggle";
+          on-click-right = "${nightlight} slider";
           on-scroll-up = "${nightlight} up";
           on-scroll-down = "${nightlight} down";
           tooltip = false;

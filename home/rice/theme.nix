@@ -217,6 +217,7 @@ in
     #custom-nightlight,
     #custom-brightness,
     #wireplumber {
+      margin: 7px 0;
       padding: 0 14px;
       border-left: 2px solid @deep;
     }

@@ -35,7 +35,7 @@
     # Rofi for qtile (its theme comes from the rice)
     programs.rofi = {
       enable = true;
-      font = "JetBrainsMono Nerd Font 20";
+      font = "JetBrainsMono Nerd Font 16";
 
       extraConfig = {
         modi = "drun,run";

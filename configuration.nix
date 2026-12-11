@@ -26,7 +26,7 @@
   networking.hostName = "nixos";
 
   # Window manager: "qtile" or "mango" (see modules/wm/default.nix)
-  my.wm = "qtile";
+  my.wm = "mango";
 
   # Enable networking
   networking.networkmanager.enable = true;

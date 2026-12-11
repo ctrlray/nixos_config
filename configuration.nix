@@ -12,7 +12,11 @@
 
   # Use latest kernel.
   #boot.kernelPackages = pkgs.linuxPackages_latest;
-  boot.kernelPackages = inputs.nixpkgs-kernel.legacyPackages.x86_64-linux.linuxKernel.packages.linux_7_3;
+  boot.kernelPackages =
+  (import inputs.nixpkgs-kernel {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  }).linuxKernel.packages.linux_7_3;
 
   networking.hostName = "nixos";
 

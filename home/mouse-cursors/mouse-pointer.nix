@@ -1,24 +1,58 @@
-{ pkgs, ... }:
+# Pointer cursor: pixel-cursor (https://github.com/ctrlray/pixel-cursor), recoloured
+# to match the active rice (my.rice.name, see home/rice/).
+#
+# A rice gets its cursor automatically. To hand-tune one, add an entry to `palettes`
+# below; rices without an entry use their own palette colours (see `fromRice`).
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 let
-  purplePixelNeon = pkgs.stdenvNoCC.mkDerivation {
-    pname = "purple-pixel-neon-cursor";
-    version = "1.0";
-    src = ./custom-PurplePixelNeon;   # path relative to this .nix file
-    dontBuild = true;
-    installPhase = ''
-      runHook preInstall
-      mkdir -p $out/share/icons/custom-PurplePixelNeon
-      cp -a . $out/share/icons/custom-PurplePixelNeon
-      runHook postInstall
-    '';
-    
+  p = config.my.rice.palette;
+  rice = config.my.rice.name;
+
+  # slots: edge (outer outline), inside (fill), light / main / shade / deep (outline tones)
+  # required: edge, inside, main. light / shade / deep are derived from main if left out.
+  fromRice = {
+    edge = p.base;
+    inside = p.text;
+    light = p.accent2;
+    main = p.accent;
+    deep = p.deep;
+  };
+
+  palettes = {
+    ultraviolet = {
+      edge = "#080510";
+      inside = "#ffffff";
+      light = "#e2bdff";
+      main = "#c47bff";
+      shade = "#9854de";
+      deep = "#58378a";
+    };
+    nordic = {
+      edge = "#141923";
+      inside = p.text;
+      light = p.accent2;
+      main = p.accent;
+      shade = "#6089bd";
+      deep = p.deep;
+    };
+  };
+
+  cursorName = "pixel-neon-${rice}";
+  cursorPkg = inputs.pixel-cursor.lib.mkCursor pkgs {
+    name = cursorName;
+    palette = palettes.${rice} or fromRice;
   };
 in
 {
   home.pointerCursor = {
     enable = true;
-    name = "custom-PurplePixelNeon";   # must match the folder name / Name= in index.theme
-    package = purplePixelNeon;
+    name = cursorName; # must match the name given to mkCursor
+    package = cursorPkg;
     size = 48;
     x11.enable = true;
     gtk.enable = true;

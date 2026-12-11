@@ -105,12 +105,33 @@
         "type": "github"
       }
     },
+    "pixel-cursor": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797027329,
+        "narHash": "sha256-IiLJl+CKDCRWxBGRMMlyxpnqvltd8ygJeJXiZxlyCKc=",
+        "owner": "ctrlray",
+        "repo": "pixel-cursor",
+        "rev": "e28d3ecff94018461de2c423a10abf6f2e427a7a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ctrlray",
+        "repo": "pixel-cursor",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
         "lazyvim": "lazyvim",
         "nixpkgs": "nixpkgs_2",
-        "nixpkgs-kernel": "nixpkgs-kernel"
+        "nixpkgs-kernel": "nixpkgs-kernel",
+        "pixel-cursor": "pixel-cursor"
       }
     },
     "systems": {

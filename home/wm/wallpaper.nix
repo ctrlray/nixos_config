@@ -2,9 +2,10 @@
 #
 # Put the wallpaper of a rice in  ~/Pictures/wallpaper-<rice>.png  (or .jpg / .jpeg),
 # e.g. wallpaper-nordic.png, wallpaper-ultraviolet.jpg. Switch rice, get its wallpaper.
-# `set-wallpaper` applies it (swaybg on Wayland, feh on X11); run it again after
-# replacing the file (mango: SUPER+w). Without a file: plain bg colour on Wayland,
-# nothing on X11.
+# `set-wallpaper` applies it (swaybg on Wayland, feh on X11). It also runs by itself
+# after every rebuild/switch while you are logged in, so changing my.rice swaps the
+# wallpaper right away. Run it by hand only after replacing the file (mango: SUPER+w).
+# Without a file: plain bg colour on Wayland, nothing on X11.
 #
 # Like waybar, it is only installed here; each WM starts it itself:
 #   mango -> `exec_once=set-wallpaper` in home/wm/mango/config.conf
@@ -63,5 +64,33 @@ in
 {
   config = lib.mkIf (builtins.elem osConfig.my.wm wallpaperWms) {
     home.packages = [ setWallpaper ];
+
+    # Apply the wallpaper of the (new) rice right after a rebuild.
+    # Home Manager activation runs as a system service, outside your graphical
+    # session, so it has to find the session first (Wayland socket or X display)
+    # and it must not start swaybg itself: the service would kill it again when
+    # it ends. systemd-run --user lets the user manager own the process instead.
+    # No graphical session running (e.g. at boot) = nothing happens.
+    home.activation.applyWallpaper = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      rt="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+      envs=(--setenv=XDG_RUNTIME_DIR="$rt" --setenv=PATH=${lib.makeBinPath [ pkgs.coreutils ]})
+      session=""
+      for s in "$rt"/wayland-[0-9]*; do
+        case "$s" in *.lock) continue ;; esac
+        if [ -S "$s" ]; then
+          envs+=(--setenv=WAYLAND_DISPLAY="''${s##*/}")
+          session=1
+          break
+        fi
+      done
+      if [ -z "$session" ] && [ -S /tmp/.X11-unix/X0 ]; then
+        envs+=(--setenv=DISPLAY=:0)
+        session=1
+      fi
+      if [ -n "$session" ]; then
+        run ${pkgs.systemd}/bin/systemd-run --user --quiet --collect \
+          -p KillMode=process "''${envs[@]}" ${setWallpaper}/bin/set-wallpaper || true
+      fi
+    '';
   };
 }

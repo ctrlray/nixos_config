@@ -16,7 +16,8 @@
 #
 # Palette keys (all #rrggbb): base bg surface overlay deep dim text accent accent2
 # onAccent alert, the 16 terminal colours (black..white, brightBlack..brightWhite) and
-# the optional launcherText.
+# the optional launcherText, capsBg, capsText (Caps Lock badge in waybar; they default
+# to alert and bg, so a rice only sets them to look different from its alert colour).
 {
   config,
   osConfig,

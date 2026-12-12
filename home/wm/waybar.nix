@@ -121,6 +121,36 @@ let
         ;;
     esac
   '';
+
+  # --- Caps Lock warning (port of dotfiles/qtile/capslock_indicator.py) ---
+  # Reads the keyboard LED from sysfs (world-readable, no `input` group needed).
+  # Runs continuously and prints a line only when the state changes. Empty text
+  # = Waybar hides the module, so the bar is unchanged while Caps Lock is off.
+  # Look: home/rice/theme.nix (#custom-capslock), colours from the rice.
+  capsLock = pkgs.writeShellScript "caps-lock" ''
+    sleep=${pkgs.coreutils}/bin/sleep
+    last=""
+    while true; do
+      state=0
+      for led in /sys/class/leds/*::capslock/brightness; do
+        [ -r "$led" ] || continue
+        read -r v < "$led" || continue
+        if [ "$v" != 0 ]; then
+          state=1
+          break
+        fi
+      done
+      if [ "$state" != "$last" ]; then
+        last=$state
+        if [ "$state" = 1 ]; then
+          echo '{"text": " CAPS LOCK", "class": "on"}'
+        else
+          echo '{"text": "", "class": "off"}'
+        fi
+      fi
+      $sleep 0.2
+    done
+  '';
 in
 {
   config = lib.mkIf (workspaceModules ? ${wm}) {
@@ -140,6 +170,7 @@ in
         modules-left = [ workspaceModules.${wm} ];
         modules-center = [ "clock" ];
         modules-right = [
+          "custom/capslock"
           "tray"
           "custom/nightlight"
           "custom/brightness"
@@ -165,6 +196,13 @@ in
         tray = {
           icon-size = 22;
           spacing = 10;
+        };
+
+        "custom/capslock" = {
+          exec = "${capsLock}";
+          return-type = "json";
+          format = "{}";
+          tooltip = false;
         };
 
         "custom/nightlight" = {

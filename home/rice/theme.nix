@@ -171,6 +171,8 @@ in
     @define-color accent2 ${p.accent2};
     @define-color on-accent ${p.onAccent};
     @define-color alert ${p.alert};
+    @define-color caps-bg ${p.capsBg or p.alert};
+    @define-color caps-text ${p.capsText or p.bg};
 
     * {
       font-family: "JetBrainsMono Nerd Font";
@@ -212,6 +214,16 @@ in
     #workspaces button.overview { background: @surface; color: @accent2; }
 
     #clock { color: @text; }
+
+    /* Caps Lock warning: shape is shared by all rices, colours come from the
+       palette (capsBg / capsText, default alert / bg). Hidden while Caps Lock is off. */
+    #custom-capslock {
+      margin: 4px 10px 4px 0;
+      padding: 0 14px;
+      border-radius: 8px;
+      background: @caps-bg;
+      color: @caps-text;
+    }
 
     #tray,
     #custom-nightlight,

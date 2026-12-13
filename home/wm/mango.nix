@@ -38,13 +38,6 @@ in
     # home/wm/mango/config.conf, rebuild, then press SUPER+r to reload.
     xdg.configFile."mango/config.conf".source = ./mango/config.conf;
 
-    # For screen sharing (OBS, Firefox, etc.)
-    xdg.configFile."xdg-desktop-portal-wlr/config".text = ''
-      [screencast]
-      chooser_type=dmenu
-      chooser_cmd=${pkgs.fuzzel}/bin/fuzzel --dmenu
-    '';
-
     programs.fuzzel = {
       enable = true;
       settings = {

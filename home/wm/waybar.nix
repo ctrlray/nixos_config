@@ -8,6 +8,7 @@
 #   1. add it to `workspaceModules` below with its Waybar workspace module name
 #   2. start `waybar` from that WM's autostart
 {
+  config,
   osConfig,
   lib,
   pkgs,
@@ -15,6 +16,7 @@
 }:
 let
   wm = osConfig.my.wm;
+  p = config.my.rice.palette;
 
   # WM name -> Waybar module that shows its workspaces
   workspaceModules = {
@@ -122,6 +124,17 @@ let
     esac
   '';
 
+  # --- Year overview (port of the qtile clock's floating `cal -y` window) ---
+  # Floating via `window_rule` for app_id "floatcal" in home/wm/mango/config.conf.
+  # Clicking again while it is open closes it. Any key closes it, too.
+  yearCalendar = pkgs.writeShellScript "year-calendar" ''
+    ${pkgs.procps}/bin/pkill -f "kitty --class floatcal" && exit 0
+    exec ${pkgs.kitty}/bin/kitty --class floatcal \
+      -o remember_window_size=no \
+      -o initial_window_width=68c -o initial_window_height=34c \
+      -e bash -c '${pkgs.util-linux}/bin/cal -y; read -n1'
+  '';
+
   # --- Caps Lock warning (port of dotfiles/qtile/capslock_indicator.py) ---
   # Reads the keyboard LED from sysfs (world-readable, no `input` group needed).
   # Runs continuously and prints a line only when the state changes. Empty text
@@ -185,11 +198,20 @@ in
         clock = {
           interval = 1;
           format = " {:%A %Y-%m-%d, %H:%M:%S} ";
-          # Hover for a calendar, no click needed
+          # Left click: floating year overview (like qtile)
+          on-click = "${yearCalendar}";
+          # Hover: month calendar, today highlighted. Scroll while hovering:
+          # up = later months, down = back. The tooltip resets to the current
+          # month once you leave the clock.
           tooltip-format = "<tt>{calendar}</tt>";
           calendar = {
             mode = "month";
-            on-scroll = 1;
+            on-scroll = 1; # months per scroll step
+            format.today = "<span color='${p.accent}'><b><u>{}</u></b></span>";
+          };
+          actions = {
+            on-scroll-up = "shift_up";
+            on-scroll-down = "shift_down";
           };
         };
 

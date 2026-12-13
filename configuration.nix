@@ -26,10 +26,10 @@
   networking.hostName = "nixos";
 
   # Window manager: "qtile" or "mango" (see modules/wm/default.nix)
-  my.wm = "mango";
+  my.wm = "qtile";
 
   # Look (see home/rice/): leave commented = the WM's default (mango: nordic, qtile: ultraviolet).
-  my.rice = "nordic";
+  my.rice = "ultraviolet";
 
   # Enable networking
   networking.networkmanager.enable = true;

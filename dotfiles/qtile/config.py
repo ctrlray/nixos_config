@@ -1,4 +1,3 @@
-
 from collections.abc import Callable
 
 import libqtile.resources
@@ -12,6 +11,7 @@ import subprocess
 from ddc_brightness import DDCBrightness
 from capslock_indicator import CapsLock
 from nightlight import status as nightlight_status, reset as nightlight_reset
+
 NIGHTLIGHT = os.path.expanduser("~/.config/qtile/nightlight.py")
 
 mod = "mod4"
@@ -19,17 +19,17 @@ terminal = "kitty"
 
 # Colors: come from the active rice (generated into rice.py by home/wm/qtile.nix).
 # The keys keep their old names, only the values change with the rice.
-from rice import palette as P, cursor_theme, cursor_size
+from rice import palette as P  # , cursor_theme, cursor_size
 
 C = {
-    "bg":      P["bg"],
+    "bg": P["bg"],
     "surface": P["surface"],
-    "deep":    P["deep"],
-    "purple":  P["accent"],
-    "light":   P["accent2"],
-    "fg":      P["text"],
-    "alert":   P["alert"],   # urgent windows: amber instead of red
-    "dim":     P["dim"],     # inactive workspaces / unfocused borders
+    "deep": P["deep"],
+    "purple": P["accent"],
+    "light": P["accent2"],
+    "fg": P["text"],
+    "alert": P["alert"],  # urgent windows: amber instead of red
+    "dim": P["dim"],  # inactive workspaces / unfocused borders
 }
 
 keys = [
@@ -40,14 +40,23 @@ keys = [
     Key([mod], "space", lazy.layout.next(), desc="Move window focus to other window"),
     # Move windows between left/right columns or move up/down in current stack.
     # Moving out of range in Columns layout will create new column.
-    Key([mod, "shift"], "h", lazy.layout.shuffle_left(), desc="Move window to the left"),
-    Key([mod, "shift"], "l", lazy.layout.shuffle_right(), desc="Move window to the right"),
+    Key(
+        [mod, "shift"], "h", lazy.layout.shuffle_left(), desc="Move window to the left"
+    ),
+    Key(
+        [mod, "shift"],
+        "l",
+        lazy.layout.shuffle_right(),
+        desc="Move window to the right",
+    ),
     Key([mod, "shift"], "j", lazy.layout.shuffle_down(), desc="Move window down"),
     Key([mod, "shift"], "k", lazy.layout.shuffle_up(), desc="Move window up"),
     # Grow windows. If current window is on the edge of screen and direction
     # will be to screen edge - window would shrink.
     Key([mod, "control"], "h", lazy.layout.grow_left(), desc="Grow window to the left"),
-    Key([mod, "control"], "l", lazy.layout.grow_right(), desc="Grow window to the right"),
+    Key(
+        [mod, "control"], "l", lazy.layout.grow_right(), desc="Grow window to the right"
+    ),
     Key([mod, "control"], "j", lazy.layout.grow_down(), desc="Grow window down"),
     Key([mod, "control"], "k", lazy.layout.grow_up(), desc="Grow window up"),
     Key([mod], "n", lazy.layout.normalize(), desc="Reset all window sizes"),
@@ -72,14 +81,27 @@ keys = [
         lazy.window.toggle_fullscreen(),
         desc="Toggle fullscreen on the focused window",
     ),
-    Key([mod], "t", lazy.window.toggle_floating(), desc="Toggle floating on the focused window"),
+    Key(
+        [mod],
+        "t",
+        lazy.window.toggle_floating(),
+        desc="Toggle floating on the focused window",
+    ),
     Key([mod, "control"], "r", lazy.reload_config(), desc="Reload the config"),
     Key([mod, "control"], "q", lazy.shutdown(), desc="Shutdown Qtile"),
     Key([mod], "r", lazy.spawncmd(), desc="Spawn a command using a prompt widget"),
-    # Set volume using multimedia keys 
-    Key([], "XF86AudioRaiseVolume", lazy.spawn("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 10%+")),
-    Key([], "XF86AudioLowerVolume", lazy.spawn("wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%-")),
-    Key([], "XF86AudioMute",        lazy.spawn("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")),
+    # Set volume using multimedia keys
+    Key(
+        [],
+        "XF86AudioRaiseVolume",
+        lazy.spawn("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 10%+"),
+    ),
+    Key(
+        [],
+        "XF86AudioLowerVolume",
+        lazy.spawn("wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%-"),
+    ),
+    Key([], "XF86AudioMute", lazy.spawn("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")),
     # Flameshot screenshot
     Key([], "print", lazy.spawn("flameshot gui")),
     # Clipmenu
@@ -128,14 +150,14 @@ for i in groups:
 
 layouts = [
     layout.Bsp(
-        fair=False,      # new windows split the focused one, like autotiling
+        fair=False,  # new windows split the focused one, like autotiling
         border_focus=C["purple"],
         border_focus_stack=C["light"],
         border_normal=C["surface"],
         border_normal_stack=C["surface"],
         border_width=3,
-        margin=6
-        ),
+        margin=6,
+    ),
     layout.Max(),
 ]
 
@@ -146,8 +168,10 @@ widget_defaults = dict(
     background=C["bg"],
 )
 
+
 def sep():
     return widget.TextBox(text="|", foreground=C["deep"], padding=6)
+
 
 extension_defaults = widget_defaults.copy()
 
@@ -170,7 +194,6 @@ screens = [
                 ),
                 sep(),
                 widget.WindowName(foreground=C["light"], max_chars=30),
-
                 widget.Spacer(),
                 widget.Clock(
                     format=" %A %Y-%m-%d, %H:%M:%S ",
@@ -186,7 +209,6 @@ screens = [
                     },
                 ),
                 widget.Spacer(),
-    
                 CapsLock(C),
                 widget.Systray(),
                 sep(),
@@ -199,19 +221,33 @@ screens = [
                         "Button4": lazy.spawn(f"python3 {NIGHTLIGHT} up"),
                         "Button5": lazy.spawn(f"python3 {NIGHTLIGHT} down"),
                     },
-                ), 
-                sep(), 
-                DDCBrightness(bus=12, step=10, update_interval=999), 
-                sep(), 
-                widget.CPU(format=" {load_percent}%", update_interval=3.0,foreground=C["light"]),
+                ),
                 sep(),
-                widget.Memory(format=" {MemUsed:.2f}G", measure_mem='G', update_interval=3.0, foreground=C["light"]),
+                DDCBrightness(bus=12, step=10, update_interval=999),
                 sep(),
-                widget.Volume(fmt=" {}", foreground=C["light"], mouse_callbacks={
+                widget.CPU(
+                    format=" {load_percent}%",
+                    update_interval=3.0,
+                    foreground=C["light"],
+                ),
+                sep(),
+                widget.Memory(
+                    format=" {MemUsed:.2f}G",
+                    measure_mem="G",
+                    update_interval=3.0,
+                    foreground=C["light"],
+                ),
+                sep(),
+                widget.Volume(
+                    fmt=" {}",
+                    foreground=C["light"],
+                    mouse_callbacks={
                         "Button1": lazy.spawn("pavucontrol"),
-                        "Button3": lazy.spawn("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
-                        },
+                        "Button3": lazy.spawn(
+                            "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
                         ),
+                    },
+                ),
                 sep(),
                 widget.CurrentLayout(foreground=C["purple"], padding=8),
             ],
@@ -236,8 +272,15 @@ generate_screens: Callable[[list[Output]], list[Screen]] | None = None
 
 # Drag floating layouts.
 mouse = [
-    Drag([mod], "Button1", lazy.window.set_position_floating(), start=lazy.window.get_position()),
-    Drag([mod], "Button3", lazy.window.set_size_floating(), start=lazy.window.get_size()),
+    Drag(
+        [mod],
+        "Button1",
+        lazy.window.set_position_floating(),
+        start=lazy.window.get_position(),
+    ),
+    Drag(
+        [mod], "Button3", lazy.window.set_size_floating(), start=lazy.window.get_size()
+    ),
     Click([mod], "Button2", lazy.window.bring_to_front()),
 ]
 
@@ -288,19 +331,22 @@ wl_input_rules = None
 
 # xcursor theme (string or None) and size (integer) for Wayland backend.
 # On X11 the cursor comes from the session (XCURSOR_THEME / Xresources), not from here.
-wl_xcursor_theme = cursor_theme
-wl_xcursor_size = cursor_size
+# wl_xcursor_theme = cursor_theme
+# wl_xcursor_size = cursor_size
+# in rice.py there is no cursor_*, so qtile gives error
 
 idle_timers = []  # type: list
 idle_inhibitors = []  # type: list
 
+
 @hook.subscribe.startup_once
 def autostart():
-    nightlight_reset() 
+    nightlight_reset()
     subprocess.Popen(["picom", "-b"])
     subprocess.Popen(["set-wallpaper"])  # ~/Pictures/wallpaper-<rice>.(png|jpg|jpeg)
     subprocess.Popen(["dunst"])
     subprocess.Popen(["openrgb"])
+
 
 # XXX: Gasp! We're lying here. In fact, nobody really uses or cares about this
 # string besides java UI toolkits; you can see several discussions on the

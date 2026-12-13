@@ -68,33 +68,57 @@ let
   # --- Night light (port of dotfiles/qtile/nightlight.py, Wayland version) ---
   # On Wayland the colour change only lasts while gammastep keeps running, so
   # every change starts a fresh background gammastep and stops the old one.
+  #
+  # The old one must be gone *before* the new one starts: the compositor gives
+  # gamma control of an output to one client at a time, and when a second
+  # gammastep shows up while the first still holds it, the compositor resets
+  # the output instead (= night light switched off on every second change).
+  # The price is a very short flash of the normal colours during a change.
   nightlight = pkgs.writeShellScript "nightlight" ''
     min=2000; max=6500; step=250; default=3800   # max = night light off
     run="''${XDG_RUNTIME_DIR:-/tmp}/nightlight"   # cleared on logout/reboot
     cache="$HOME/.cache/nightlight"
     mkdir -p "$run" "$cache"
-    cur=$(cat "$run/current" 2>/dev/null || echo $max)
+
+    read_cur() { cat "$run/current" 2>/dev/null || echo $max; }
+
+    # One change at a time (fast scrolling starts several of these at once).
+    # fd 9 is closed for gammastep below, so it does not keep the lock.
+    lock()   { exec 9>"$run/lock"; ${pkgs.util-linux}/bin/flock 9; }
+    unlock() { exec 9>&-; }
+
+    # Stop the running gammastep (if any) and wait until it has really exited
+    stop_old() {
+      old=$(cat "$run/pid" 2>/dev/null)
+      rm -f "$run/pid"
+      [ -n "$old" ] || return 0
+      kill "$old" 2>/dev/null || return 0
+      n=0
+      while kill -0 "$old" 2>/dev/null && [ "$n" -lt 40 ]; do
+        sleep 0.025
+        n=$(( n + 1 ))
+      done
+      sleep 0.05   # let the compositor notice that the gamma control is free
+    }
 
     apply() {
       t=$1
       [ "$t" -lt $min ] && t=$min
       [ "$t" -gt $max ] && t=$max
-      old=$(cat "$run/pid" 2>/dev/null)
+      stop_old
       if [ "$t" -lt $max ]; then
-        ${pkgs.gammastep}/bin/gammastep -m wayland -P -O "$t" >/dev/null 2>&1 &
+        ${pkgs.gammastep}/bin/gammastep -m wayland -P -O "$t" >/dev/null 2>&1 9>&- &
         echo $! > "$run/pid"
         disown
-        sleep 0.3   # let the new one take over before stopping the old one
-      else
-        rm -f "$run/pid"
       fi
-      [ -n "$old" ] && kill "$old" 2>/dev/null
       echo "$t" > "$run/current"
       ${pkgs.procps}/bin/pkill -RTMIN+9 waybar
     }
 
     case "''${1:-status}" in
       toggle)
+        lock
+        cur=$(read_cur)
         if [ "$cur" -ge $max ]; then
           apply "$(cat "$cache/last" 2>/dev/null || echo $default)"
         else
@@ -102,16 +126,19 @@ let
           apply $max
         fi
         ;;
-      up)   apply $(( cur + step )) ;;
-      down) apply $(( cur - step )) ;;
+      up)   lock; apply $(( $(read_cur) + step )) ;;
+      down) lock; apply $(( $(read_cur) - step )) ;;
       slider)
         # Second right-click closes the slider again
         ${pkgs.procps}/bin/pkill -f "yad.*Night light" && exit 0
+        cur=$(read_cur)
         # Apply only the newest value: wait briefly for further slider
         # events, because every apply restarts gammastep
         while read -r line; do
           while read -r -t 0.15 next; do line=$next; done
+          lock
           apply "''${line%%.*}"
+          unlock
         done < <(${pkgs.yad}/bin/yad --scale --title="Night light" \
           --text="Color temperature (K)" \
           --min-value=$min --max-value=$max --step=100 \
@@ -119,6 +146,7 @@ let
           --button=Close:0)
         ;;
       *)
+        cur=$(read_cur)
         if [ "$cur" -ge $max ]; then echo "󰖙 off"; else echo "󰖔 ''${cur}K"; fi
         ;;
     esac

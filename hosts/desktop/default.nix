@@ -34,7 +34,7 @@
   my.wm = "mango";
 
   # Look (see home/rice/): leave commented = the WM's default (mango: nordic, qtile: ultraviolet, sway: gold).
-  my.rice = "gold";
+  my.rice = "rose";
 
   # No NetworkManager on this machine: the network comes up by itself (NixOS default DHCP).
 

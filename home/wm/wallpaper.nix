@@ -37,8 +37,8 @@ let
   rice = config.my.rice.name;
 
   # wallpapers shipped in the repo for the active rice (dotfiles/wallpapers/<rice>.*)
-  shippedDir = ../../dotfiles/wallpapers;
-  shipped = lib.filterAttrs (f: _: lib.hasPrefix "${rice}." f) (builtins.readDir shippedDir);
+  # shippedDir = ../../dotfiles/wallpapers;
+  # shipped = lib.filterAttrs (f: _: lib.hasPrefix "${rice}." f) (builtins.readDir shippedDir);
 
   # fallback colour (rrggbb) when there is no wallpaper file (Wayland)
   bg = lib.removePrefix "#" config.my.rice.palette.bg;
@@ -86,9 +86,9 @@ in
     home.packages = [ setWallpaper ];
 
     # Wallpaper that comes with the repo for this rice (if there is one)
-    home.file = lib.mapAttrs' (
-      f: _: lib.nameValuePair "Pictures/wallpaper-${f}" { source = shippedDir + "/${f}"; }
-    ) shipped;
+    # home.file = lib.mapAttrs' (
+    #   f: _: lib.nameValuePair "Pictures/wallpaper-${f}" { source = shippedDir + "/${f}"; }
+    # ) shipped;
 
     # Apply the wallpaper of the (new) rice right after a rebuild.
     # Home Manager activation runs as a system service, outside your graphical

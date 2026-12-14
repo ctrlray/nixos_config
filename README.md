@@ -19,7 +19,7 @@ hosts/
 modules/                  shared NixOS modules: window-manager switch (wm/), VPN (ohm-vpn.nix)
 home/                     shared Home Manager modules
   wm/                     one file per window manager: qtile, mango, sway, wallpaper
-  rice/                   colour schemes: palettes/{nordic,ultraviolet,gold}.nix + theme.nix
+  rice/                   colour schemes: palettes/{nordic,ultraviolet,gold,moss,rose}.nix + theme.nix
 dotfiles/                 plain config files (qtile, nvim, fastfetch, nvim themes, wallpapers)
 ```
 
@@ -39,7 +39,7 @@ New files must be `git add`ed first (flakes only see tracked files); the alias d
 ## Window managers and rices
 
 - `my.wm` (qtile / mango / sway) and `my.rice` are set per machine in `hosts/<host>/default.nix`.
-- Each WM has a default rice: mango = nordic, qtile = ultraviolet, sway = gold.
+- Each WM has a default rice: mango = nordic, qtile = ultraviolet, sway = gold. moss and rose are extra rices: set `my.rice = "moss";` (or `"rose"`) to use them with any WM.
 - Add a rice: copy a file in `home/rice/palettes/`, recolour it, copy `dotfiles/nvim-themes/nordic`
   to `dotfiles/nvim-themes/<name>`. Optional wallpaper: `dotfiles/wallpapers/<name>.jpg`.
 - Add a machine: copy `hosts/laptop`, new `hardware-configuration.nix` (`nixos-generate-config`),

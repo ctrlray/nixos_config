@@ -14,7 +14,6 @@
     ./ssh-agent.nix
     ./mpv.nix
     ./neovim.nix
-    ./fastfetch.nix
     ./fish.nix
     ./zathura.nix
     ./sway-host.nix

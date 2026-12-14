@@ -19,8 +19,8 @@ hosts/
 modules/                  shared NixOS modules: window-manager switch (wm/), VPN (ohm-vpn.nix)
 home/                     shared Home Manager modules
   wm/                     one file per window manager: qtile, mango, sway, wallpaper
-  rice/                   colour schemes: palettes/{nordic,ultraviolet,gold,moss,rose}.nix + theme.nix
-dotfiles/                 plain config files (qtile, nvim, fastfetch, nvim themes, wallpapers)
+  rice/                   colour schemes: palettes/{nordic,ultraviolet,gold,moss,rose}.nix + theme.nix, fastfetch.nix
+dotfiles/                 plain config files (qtile, nvim, nvim themes, wallpapers)
 ```
 
 Rule: packages are never shared. Each machine lists its own in `hosts/<host>/`. What is shared

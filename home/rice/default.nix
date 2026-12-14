@@ -40,6 +40,7 @@ in
   imports = [
     ./theme.nix
     ./neovim.nix
+    ./fastfetch.nix
   ];
 
   options.my.rice = {

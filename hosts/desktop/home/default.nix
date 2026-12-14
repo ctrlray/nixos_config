@@ -1,10 +1,13 @@
+# Home Manager config of the desktop.
+# Shared pieces: ../../../home/rice (colour schemes) and ../../../home/wm (window managers).
 { pkgs, ... }:
 
 {
   imports = [
+    ../../../home/rice
+    ../../../home/wm
     ./mouse-cursors
-    ./rice
-    ./wm
+    ./waybar.nix
     ./keepassxc.nix
     ./dark-theme.nix
     ./gsimplecal.nix

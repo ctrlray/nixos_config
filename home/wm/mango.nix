@@ -13,7 +13,7 @@ let
 in
 {
   config = lib.mkIf (osConfig.my.wm == "mango") {
-    # Default look for this WM (home/rice/). Override with my.rice in configuration.nix
+    # Default look for this WM (home/rice/). Override with my.rice in hosts/<host>/default.nix
     my.rice.name = lib.mkDefault "nordic";
 
     # Window colours from the rice palette, included by config.conf

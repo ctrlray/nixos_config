@@ -1,6 +1,6 @@
-# Usage in configuration.nix:
-#   imports = [ ./ohm-vpn.nix ];
-#   By default this is set to true in this file. You can still turn it off by setting it to false in configuration.nix: services.ohmVpn.enable = true;
+# Imported for every machine through modules/default.nix.
+#   By default this is set to true in this file. You can still turn it off per machine
+#   in hosts/<host>/default.nix:  services.ohmVpn.enable = false;
 #
 # Connect:     ohm-vpn-connect                (prompts for your my.ohm username)
 #              ohm-vpn-connect USERNAME       (pass the username directly)

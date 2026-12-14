@@ -1,9 +1,9 @@
+# Shared NixOS modules: switches and mechanisms, no per-machine package lists.
 { ... }:
 
 {
   imports = [
-    ./system-hardware
-    ./system-software
     ./wm
+    ./ohm-vpn.nix
   ];
 }

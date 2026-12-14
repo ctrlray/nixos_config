@@ -1,3 +1,6 @@
+# Waybar of the DESKTOP (ddc monitor brightness, night light slider, ...).
+# The laptop has its own bar: hosts/laptop/home/waybar.nix.
+#
 # Active only for WMs listed in `workspaceModules` below, so it stays off on qtile
 # (qtile has its own bar in dotfiles/qtile/config.py).
 #
@@ -21,6 +24,7 @@ let
   # WM name -> Waybar module that shows its workspaces
   workspaceModules = {
     mango = "mango/workspaces";
+    sway = "sway/workspaces";
     # niri = "niri/workspaces";
     # hyprland = "hyprland/workspaces";
   };

@@ -1,6 +1,6 @@
 # Applies the active palette (my.rice.palette) to every themed program.
-# Programs are only *enabled* in the WM files; setting colours here for a program
-# that is not enabled does nothing.
+# Programs are only *enabled* in the WM files and in hosts/<host>/home/; setting colours
+# here for a program that is not enabled does nothing.
 {
   config,
   lib,
@@ -10,13 +10,6 @@ let
   p = config.my.rice.palette;
   raw = c: lib.removePrefix "#" c;
   launcherText = p.launcherText or p.text;
-
-  # neovim: palette as a lua table, put in front of the rice's colorscheme.lua
-  luaPalette =
-    "local p = {\n"
-    + lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: "  ${k} = \"${v}\",") p)
-    + "\n}\n\n";
-  nvimTheme = ../../dotfiles/nvim-themes + "/${config.my.rice.name}/colorscheme.lua";
 in
 {
   # --- Kitty: colours only. Font/padding/opacity stay in the WM file ---
@@ -62,6 +55,24 @@ in
     selection = "${raw p.accent}ff";
     selection-text = "${raw p.onAccent}ff";
     border = "${raw p.accent}ff";
+  };
+
+  # --- Tofi (wayland launcher, sway): colours only. Font/layout stay in the WM file ---
+  programs.tofi.settings = {
+    text-color = launcherText;
+    prompt-color = p.accent;
+    placeholder-color = p.dim;
+    input-color = launcherText;
+    default-result-color = launcherText;
+    selection-color = p.accent2;
+    selection-match-color = p.accent;
+    prompt-background = "#00000000";
+    input-background = "#00000000";
+    default-result-background = "#00000000";
+    selection-background = p.surface;
+    text-cursor-color = p.accent;
+    background-color = p.base;
+    border-color = p.deep;
   };
 
   # --- Rofi (x11 launcher): layout is the old qtile one, colours from the palette ---
@@ -160,7 +171,7 @@ in
     }
   '';
 
-  # --- Waybar: look only. What is on the bar lives in home/wm/waybar.nix ---
+  # --- Waybar: look only. What is on the bar lives in hosts/<host>/home/waybar.nix ---
   programs.waybar.style = ''
     @define-color bg ${p.bg};
     @define-color surface ${p.surface};
@@ -173,6 +184,8 @@ in
     @define-color alert ${p.alert};
     @define-color caps-bg ${p.capsBg or p.alert};
     @define-color caps-text ${p.capsText or p.bg};
+    @define-color warning ${p.warning or p.alert};
+    @define-color critical ${p.critical or p.red};
 
     * {
       font-family: "JetBrainsMono Nerd Font";
@@ -209,7 +222,8 @@ in
     }
     #workspaces button:hover { background: @surface; }
     #workspaces button.empty { color: @dim; }
-    #workspaces button.active { background: @accent; color: @on-accent; }
+    #workspaces button.active,
+    #workspaces button.focused { background: @accent; color: @on-accent; }
     #workspaces button.urgent { background: @alert; color: @bg; }
     #workspaces button.overview { background: @surface; color: @accent2; }
 
@@ -228,19 +242,33 @@ in
     #tray,
     #custom-nightlight,
     #custom-brightness,
-    #wireplumber {
+    #wireplumber,
+    #custom-gammastep,
+    #pulseaudio,
+    #battery,
+    #cpu,
+    #memory {
       margin: 7px 0;
       padding: 0 14px;
       border-left: 2px solid @deep;
     }
     #custom-nightlight,
     #custom-brightness,
-    #wireplumber { color: @accent2; }
-    #wireplumber.muted { color: @dim; }
+    #wireplumber,
+    #custom-gammastep,
+    #pulseaudio,
+    #battery,
+    #cpu,
+    #memory { color: @accent2; }
+    #wireplumber.muted,
+    #pulseaudio.muted { color: @dim; }
+    #battery.warning { color: @warning; }
+    #battery.critical,
+    #cpu.critical,
+    #memory.critical { color: @critical; }
   '';
 
-  # --- Neovim (LazyVim): syntax mapping is per rice in dotfiles/nvim-themes/<rice>/ ---
-  programs.lazyvim.plugins.colorscheme = luaPalette + builtins.readFile nvimTheme;
+  # --- Neovim (LazyVim): see neovim.nix ---
 
   # --- Zathura ---
   programs.zathura.options = {

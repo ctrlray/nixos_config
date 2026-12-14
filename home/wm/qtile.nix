@@ -9,7 +9,7 @@
 }:
 {
   config = lib.mkIf (osConfig.my.wm == "qtile") {
-    # Default look for this WM (home/rice/). Override with my.rice in configuration.nix
+    # Default look for this WM (home/rice/). Override with my.rice in hosts/<host>/default.nix
     my.rice.name = lib.mkDefault "ultraviolet";
 
     # Qtile config (plain python, not rewritten in Nix).

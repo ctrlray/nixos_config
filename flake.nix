@@ -1,13 +1,16 @@
 {
+  description = "NixOS config for my desktop and my laptop";
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-kernel.url = "github:NixOS/nixpkgs/2786a2a72088ecf32aea5b3ec52099e6a7cff78f";
+    nixpkgs-kernel.url = "github:NixOS/nixpkgs/2786a2a72088ecf32aea5b3ec52099e6a7cff78f"; # desktop only (pinned kernel)
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs"; # use the same nixpkgs, avoid duplicates
     };
-    lazyvim.url = "github:pfassina/lazyvim-nix";
+    lazyvim.url = "github:pfassina/lazyvim-nix"; # desktop only
     pixel-cursor = {
+      # desktop only
       url = "github:ctrlray/pixel-cursor";
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -17,24 +20,33 @@
     {
       nixpkgs,
       home-manager,
-      lazyvim,
       ...
     }@inputs:
+    let
+      # One machine = one folder in hosts/. Its system config is hosts/<host>/default.nix,
+      # its Home Manager config is hosts/<host>/home/default.nix.
+      mkHost =
+        host:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./hosts/${host}
+            home-manager.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              # existing files in the way get renamed to *.bak instead of failing the build
+              home-manager.backupFileExtension = "bak";
+              home-manager.users.eray = import ./hosts/${host}/home;
+              home-manager.extraSpecialArgs = { inherit inputs; };
+            }
+          ];
+        };
+    in
     {
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./configuration.nix
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            # existing files in the way get renamed to *.bak instead of failing the build
-            home-manager.backupFileExtension = "bak";
-            home-manager.users.eray = import ./home;
-            home-manager.extraSpecialArgs = { inherit inputs; };
-          }
-        ];
+      nixosConfigurations = {
+        desktop = mkHost "desktop";
+        laptop = mkHost "laptop";
       };
     };
 }

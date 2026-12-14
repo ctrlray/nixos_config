@@ -11,8 +11,8 @@
   programs.lazyvim = {
     enable = true;
 
-    # Shared lua config (options, ruff). The colourscheme comes from the rice (home/rice/theme.nix)
-    configFiles = ../dotfiles/nvim;
+    # Shared lua config (options, ruff). The colourscheme comes from the rice (home/rice/neovim.nix)
+    configFiles = ../../../dotfiles/nvim;
 
     extras = {
       lang.nix.enable = true;

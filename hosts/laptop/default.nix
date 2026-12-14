@@ -29,6 +29,13 @@
   # Look (see home/rice/): leave commented = the WM's default (sway: gold).
   my.rice = "gold";
 
+  # Text sizes (see modules/wm/default.nix).
+  my.ui.fontSize = {
+    terminal = 14; # kitty, pt
+    launcher = 14; # tofi, pt
+    bar = 20; # waybar, px
+  };
+
   # video: backlight (brightnessctl). input: carried over from the old laptop config
   users.users."eray".extraGroups = [
     "video"

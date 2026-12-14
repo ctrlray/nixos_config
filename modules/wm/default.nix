@@ -29,6 +29,27 @@
     description = "Which window manager is active. One at a time.";
   };
 
+  # Text sizes of the machine. Set per machine in hosts/<host>/default.nix, read by the shared
+  # Home Manager files (kitty: home/wm/kitty.nix, launchers: home/wm/*.nix, bar: home/rice/theme.nix).
+  # Defaults = the desktop values, so a machine that sets nothing looks like the desktop.
+  options.my.ui.fontSize = {
+    terminal = lib.mkOption {
+      type = lib.types.numbers.positive;
+      default = 18;
+      description = "Kitty font size in pt (fractions like 13.5 work).";
+    };
+    launcher = lib.mkOption {
+      type = lib.types.ints.positive;
+      default = 16;
+      description = "Launcher font size in pt: fuzzel (mango), rofi (qtile), tofi (sway).";
+    };
+    bar = lib.mkOption {
+      type = lib.types.ints.positive;
+      default = 20;
+      description = "Waybar font size in px.";
+    };
+  };
+
   # Look (colours of every program): null = the WM's own default.
   # Available rices = files in home/rice/palettes/ (see home/rice/default.nix)
   options.my.rice = lib.mkOption {

@@ -35,7 +35,7 @@
     # Rofi for qtile (its theme comes from the rice)
     programs.rofi = {
       enable = true;
-      font = "JetBrainsMono Nerd Font 16";
+      font = "JetBrainsMono Nerd Font ${toString osConfig.my.ui.fontSize.launcher}";
 
       extraConfig = {
         modi = "drun,run";
@@ -49,15 +49,8 @@
     programs.kitty = {
       enable = true;
 
-      font = {
-        name = "JetBrainsMono Nerd Font";
-        package = pkgs.nerd-fonts.jetbrains-mono;
-        size = 18;
-      };
-
+      # Font (and its size per machine): home/wm/kitty.nix
       settings = {
-        bold_font = "auto";
-
         window_padding_width = 12;
         background_opacity = 0.92;
         cursor_shape = "beam";

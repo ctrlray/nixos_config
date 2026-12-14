@@ -40,6 +40,8 @@ New files must be `git add`ed first (flakes only see tracked files); the alias d
 
 - `my.wm` (qtile / mango / sway) and `my.rice` are set per machine in `hosts/<host>/default.nix`.
 - Each WM has a default rice: mango = nordic, qtile = ultraviolet, sway = gold. moss and rose are extra rices: set `my.rice = "moss";` (or `"rose"`) to use them with any WM.
+- Text sizes are per machine: `my.ui.fontSize.{terminal,launcher,bar}` in `hosts/<host>/default.nix`
+  (kitty pt, fuzzel/rofi/tofi pt, waybar px).   Programs that only one machine has (zathura, keepassxc on the desktop) are sized in `hosts/<host>/home/`.
 - Add a rice: copy a file in `home/rice/palettes/`, recolour it, copy `dotfiles/nvim-themes/nordic`
   to `dotfiles/nvim-themes/<name>`. Optional wallpaper: `dotfiles/wallpapers/<name>.jpg`.
 - Add a machine: copy `hosts/laptop`, new `hardware-configuration.nix` (`nixos-generate-config`),

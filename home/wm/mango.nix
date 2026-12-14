@@ -42,7 +42,7 @@ in
       enable = true;
       settings = {
         main = {
-          font = "JetBrainsMono Nerd Font:size=16";
+          font = "JetBrainsMono Nerd Font:size=${toString osConfig.my.ui.fontSize.launcher}";
           terminal = "kitty";
         };
         border = {
@@ -55,15 +55,8 @@ in
     programs.kitty = {
       enable = true;
 
-      font = {
-        name = "JetBrainsMono Nerd Font";
-        package = pkgs.nerd-fonts.jetbrains-mono;
-        size = 18;
-      };
-
+      # Font (and its size per machine): home/wm/kitty.nix
       settings = {
-        bold_font = "auto";
-
         window_padding_width = 12;
         background_opacity = 0.92;
         cursor_shape = "beam";

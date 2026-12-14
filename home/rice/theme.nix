@@ -3,6 +3,7 @@
 # here for a program that is not enabled does nothing.
 {
   config,
+  osConfig,
   lib,
   ...
 }:
@@ -12,7 +13,7 @@ let
   launcherText = p.launcherText or p.text;
 in
 {
-  # --- Kitty: colours only. Font/padding/opacity stay in the WM file ---
+  # --- Kitty: colours only. Font: home/wm/kitty.nix. Padding/opacity: the WM file ---
   programs.kitty.settings = {
     foreground = p.text;
     background = p.base;
@@ -190,7 +191,7 @@ in
     * {
       font-family: "JetBrainsMono Nerd Font";
       font-weight: bold;
-      font-size: 20px;
+      font-size: ${toString osConfig.my.ui.fontSize.bar}px;
       min-height: 0;
       border: none;
       border-radius: 0;

@@ -31,12 +31,17 @@
   networking.hostName = "nixos";
 
   # Window manager: "qtile", "mango" or "sway" (see modules/wm/default.nix)
-  my.wm = "mango";
+  my.wm = "sway";
 
   # Look (see home/rice/): leave commented = the WM's default (mango: nordic, qtile: ultraviolet, sway: gold).
-  my.rice = "rose";
+  my.rice = "moss";
 
-  # No NetworkManager on this machine: the network comes up by itself (NixOS default DHCP).
+  # Text sizes (see modules/wm/default.nix).
+  my.ui.fontSize = {
+    terminal = 18; # kitty, pt
+    launcher = 16; # fuzzel / rofi, pt
+    bar = 20; # waybar, px
+  };
 
   # i2c: ddcutil / monitor brightness
   users.users."eray".extraGroups = [ "i2c" ];

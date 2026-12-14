@@ -42,7 +42,7 @@ in
       settings = {
         # Fonts
         font = "JetBrainsMono Nerd Font SemiBold";
-        font-size = 14;
+        font-size = osConfig.my.ui.fontSize.launcher;
         hint-font = false;
 
         # Selection

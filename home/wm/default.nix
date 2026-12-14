@@ -5,6 +5,7 @@
     ./qtile.nix
     ./mango.nix
     ./sway.nix
+    ./kitty.nix
     ./wallpaper.nix
   ];
 }

@@ -26,5 +26,9 @@
         grim
       ];
     };
+    xdg.portal.wlr.settings.screencast = {
+      chooser_type = "dmenu";
+      chooser_cmd = "${pkgs.tofi}/bin/tofi";
+    };
   };
 }

@@ -39,6 +39,7 @@
     qutebrowser
     ffmpeg
     tree
+    gnupg
     #gromit-mpx # for drawing on screen
   ];
   # Ly

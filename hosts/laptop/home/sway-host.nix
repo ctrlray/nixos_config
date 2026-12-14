@@ -6,9 +6,9 @@
 {
   config = lib.mkIf (osConfig.my.wm == "sway") {
     xdg.configFile."sway/config.d/50-laptop.conf".text = ''
-      # Mouse
-      input "1133:49284:Logitech_G203_Prodigy_Gaming_Mouse" {
+      input type:pointer {
           accel_profile "flat"
+          pointer_accel 0
       }
 
       # NetworkManager applet

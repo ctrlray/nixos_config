@@ -21,7 +21,7 @@
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  networking.hostName = "nixos"; # Define your hostname.
+  networking.hostName = "laptop"; # Define your hostname.
 
   # Window manager: "qtile", "mango" or "sway" (see modules/wm/default.nix)
   my.wm = "sway";

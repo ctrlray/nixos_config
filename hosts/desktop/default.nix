@@ -28,7 +28,7 @@
       config.allowUnfree = true;
     }).linuxKernel.packages.linux_7_3;
 
-  networking.hostName = "nixos";
+  networking.hostName = "desktop";
 
   # Window manager: "qtile", "mango" or "sway" (see modules/wm/default.nix)
   my.wm = "sway";

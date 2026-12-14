@@ -1,4 +1,6 @@
 # Rose: dusky plum-grey, one rose-pink accent, soft honey for alerts.
+# Terminal colours revolve around the rose: raspberry, orchid, apricot, pistachio,
+# with dusty sky and seafoam as the only cool counterpoints.
 {
   # surfaces
   base = "#211c24"; # terminal / editor / launcher background
@@ -9,29 +11,29 @@
 
   # text + accents
   dim = "#8a7a8f";
-  text = "#ecdfe6";
+  text = "#f2d7e2"; # blush: visibly pink-tinted terminal text
   accent = "#e58fb0"; # rose
   accent2 = "#f2b8cd"; # pale rose
   onAccent = "#211c24"; # text on top of `accent`
   alert = "#f0c27b";
 
-  # terminal colours (soft pastels on the dark plum base)
+  # terminal colours (rose-centred, each hue clearly apart from its neighbours)
   black = "#2b2530";
-  red = "#e06c85";
-  green = "#a8c99a";
-  yellow = "#f0c27b";
-  blue = "#8fa8d9";
-  magenta = "#e58fb0";
-  cyan = "#8cc7c9";
-  white = "#d6c8d0";
+  red = "#e8657f"; # raspberry
+  green = "#b9c58a"; # pistachio
+  yellow = "#f2b880"; # apricot
+  blue = "#84b0d4"; # dusty sky
+  magenta = "#dd7aa6"; # orchid pink
+  cyan = "#7fc7bd"; # seafoam
+  white = "#dccbd3";
   brightBlack = "#8a7a8f";
-  brightRed = "#ee93a6";
-  brightGreen = "#c3dcb7";
-  brightYellow = "#f6d6a0";
-  brightBlue = "#b0c3e6";
-  brightMagenta = "#f2b8cd";
-  brightCyan = "#aedbdc";
-  brightWhite = "#f7eef2";
+  brightRed = "#f28ca0";
+  brightGreen = "#d0dba8";
+  brightYellow = "#f8d0a6";
+  brightBlue = "#a8c9e4";
+  brightMagenta = "#eba0c0";
+  brightCyan = "#a6dbd3";
+  brightWhite = "#faeef3";
 
   # optional: bar states
   warning = "#f0c27b"; # battery <= 20%

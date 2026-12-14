@@ -34,7 +34,7 @@
   my.wm = "sway";
 
   # Look (see home/rice/): leave commented = the WM's default (mango: nordic, qtile: ultraviolet, sway: gold).
-  my.rice = "moss";
+  my.rice = "rose";
 
   # Text sizes (see modules/wm/default.nix).
   my.ui.fontSize = {

@@ -3,12 +3,14 @@
 #
 # To update the whole system (after changing anything in the repo) just run: rebuild
 # (alias below) = git add + nixos-rebuild switch --flake /etc/nixos#laptop
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   imports = [
     ../common.nix
     ../../modules
+    inputs.disko.nixosModules.disko
+    ./disko.nix
     ./hardware-configuration.nix
     ./system-hardware
     ./system-software

@@ -34,7 +34,7 @@
   my.wm = "mango";
 
   # Look (see home/rice/): leave commented = the WM's default (mango: nordic, qtile: ultraviolet, sway: gold).
-  my.rice = "rumda";
+  my.rice = "moss";
 
   # Text sizes (see modules/wm/default.nix).
   my.ui.fontSize = {

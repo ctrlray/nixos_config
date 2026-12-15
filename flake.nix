@@ -8,6 +8,11 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs"; # use the same nixpkgs, avoid duplicates
     };
+    disko = {
+      # laptop only (declarative partitioning)
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     lazyvim.url = "github:pfassina/lazyvim-nix"; # desktop only
     pixel-cursor = {
       # desktop only

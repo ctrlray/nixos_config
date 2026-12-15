@@ -31,10 +31,10 @@
   networking.hostName = "desktop";
 
   # Window manager: "qtile", "mango" or "sway" (see modules/wm/default.nix)
-  my.wm = "sway";
+  my.wm = "mango";
 
   # Look (see home/rice/): leave commented = the WM's default (mango: nordic, qtile: ultraviolet, sway: gold).
-  my.rice = "rose";
+  my.rice = "rumda";
 
   # Text sizes (see modules/wm/default.nix).
   my.ui.fontSize = {

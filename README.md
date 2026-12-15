@@ -46,3 +46,9 @@ New files must be `git add`ed first (flakes only see tracked files); the alias d
   to `dotfiles/nvim-themes/<name>`. Optional wallpaper: `dotfiles/wallpapers/<name>.jpg`.
 - Add a machine: copy `hosts/laptop`, new `hardware-configuration.nix` (`nixos-generate-config`),
   add one line to `flake.nix`.
+
+## License
+
+Licensed under AGPL-3.0-or-later.
+
+Palette 'rumda' is inspired from user hexonide (https://github.com/hexonide/rumda).

@@ -35,7 +35,6 @@
               type = "luks";
               name = "cryptroot"; # shows up as /dev/mapper/cryptroot
               # No passwordFile: disko asks for the passphrase when it formats.
-              # settings.allowDiscards = true; # SSD only: enables TRIM (small privacy trade-off)
               content = {
                 type = "lvm_pv";
                 vg = "pool";

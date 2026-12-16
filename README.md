@@ -6,7 +6,7 @@ My personal NixOS config for two machines (desktop and laptop). Lots of it is AI
 flake.nix                 nixosConfigurations.desktop / .laptop  (one line each, via mkHost)
 
 SHARED (both machines)
-hosts/common/             system side: packages.nix, hardware.nix, services.nix, pyinit.nix,
+hosts/common/             system side: packages.nix, hardware.nix, services.nix, aliases.nix, pyinit.nix,
                           time zone / locale / user / flakes, and the defaults my.wm + my.rice
 home/                     Home Manager side
   rice/                   colour schemes: palettes + theme.nix, fastfetch.nix

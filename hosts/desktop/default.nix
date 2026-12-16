@@ -48,11 +48,4 @@
   users.users."eray".extraGroups = [ "i2c" ];
 
   system.stateVersion = "26.05";
-
-  # Aliases
-  environment.shellAliases = {
-    rebuild = "git -C /etc/nixos add -A && sudo nixos-rebuild switch --flake /etc/nixos#desktop";
-    share-on = "systemctl --user start sunshine";
-    share-off = "systemctl --user stop sunshine";
-  };
 }

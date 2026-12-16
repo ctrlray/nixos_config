@@ -17,6 +17,7 @@
     ./packages.nix
     ./hardware.nix
     ./services.nix
+    ./aliases.nix
     ./pyinit.nix
   ];
 

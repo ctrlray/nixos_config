@@ -2,7 +2,7 @@
 # this folder only has what is specific to the laptop (disk, battery/backlight, eduroam, ssh, ...).
 #
 # To update the whole system (after changing anything in the repo) just run: rebuild
-# (alias below) = git add + nixos-rebuild switch --flake /etc/nixos#laptop
+# (shared alias, hosts/common/aliases.nix)
 { pkgs, inputs, ... }:
 
 {
@@ -47,9 +47,4 @@
   ];
 
   system.stateVersion = "26.05";
-
-  # Aliases
-  environment.shellAliases = {
-    rebuild = "sudo git -C /etc/nixos add -A && sudo nixos-rebuild switch --flake /etc/nixos#laptop";
-  };
 }

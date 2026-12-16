@@ -23,10 +23,5 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICywDDU1DQaPU/kyOBzL0Ec8qMbvLm1PLffoZehlHLXO eray@desktop"
   ];
 
-  # Merged with the aliases in ../default.nix
-  environment.shellAliases = {
-    ssh-on = "sudo systemctl start sshd";
-    ssh-off = "sudo systemctl stop sshd";
-    ssh-status = "systemctl is-active sshd";
-  };
+  # Aliases to turn it on/off: ssh-on, ssh-off, ssh-status (aliases.nix)
 }

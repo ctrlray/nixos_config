@@ -1,18 +1,17 @@
-# Home Manager config of the laptop.
-# Shared pieces: ../../../home/rice (colour schemes) and ../../../home/wm (window managers).
-# The window manager itself (sway, tofi, kitty) is set up in home/wm/sway.nix; this folder
-# only has what belongs to this machine.
+# Home Manager config of the laptop: only what is specific to this machine.
+# Everything shared with the desktop (rice, window managers, bar, programs) is in ../../../home.
 { ... }:
 
 {
   imports = [
-    ../../../home/rice
-    ../../../home/wm
-    ./cursor.nix
-    ./waybar.nix
-    ./sway-host.nix
+    ../../../home
+    ./session.nix
   ];
 
   # Stays at the release this laptop was installed with. Never change it.
   home.stateVersion = "24.05";
+
+  # Bar: laptop screen backlight instead of the DDC monitor, plus the battery
+  my.bar.brightness = "backlight";
+  my.bar.extraRight = [ "battery" ];
 }

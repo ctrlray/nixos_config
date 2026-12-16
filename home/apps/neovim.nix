@@ -12,7 +12,7 @@
     enable = true;
 
     # Shared lua config (options, ruff). The colourscheme comes from the rice (home/rice/neovim.nix)
-    configFiles = ../../../dotfiles/nvim;
+    configFiles = ../../dotfiles/nvim;
 
     extras = {
       lang.nix.enable = true;

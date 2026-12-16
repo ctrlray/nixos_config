@@ -10,8 +10,9 @@
 #   2. create modules/wm/hyprland.nix and home/wm/hyprland.nix (copy mango's)
 #   3. add one import line to this file and one to home/wm/default.nix
 #
-# Machines: desktop = mango (or qtile), laptop = sway. The bar (waybar) is NOT part of
-# the WM files: it differs per machine and lives in hosts/<host>/home/waybar.nix.
+# The choice is shared: hosts/common/default.nix sets my.wm (and my.rice) for BOTH machines,
+# a host can override it. The bar (waybar) is NOT part of the WM files either: it is one
+# shared bar in home/bar/default.nix, the same on every machine.
 { lib, ... }:
 {
   imports = [
@@ -30,7 +31,7 @@
   };
 
   # Text sizes of the machine. Set per machine in hosts/<host>/default.nix, read by the shared
-  # Home Manager files (kitty: home/wm/kitty.nix, launchers: home/wm/*.nix, bar: home/rice/theme.nix).
+  # Home Manager files (kitty: home/wm/kitty.nix, launchers: home/wm/*.nix, bar: home/bar + home/rice/theme.nix).
   # Defaults = the desktop values, so a machine that sets nothing looks like the desktop.
   options.my.ui.fontSize = {
     terminal = lib.mkOption {
@@ -46,8 +47,14 @@
     bar = lib.mkOption {
       type = lib.types.ints.positive;
       default = 20;
-      description = "Waybar font size in px.";
+      description = "Waybar font size in px. Height, icons and spacing of the bar scale with it.";
     };
+  };
+
+  options.my.ui.cursorSize = lib.mkOption {
+    type = lib.types.ints.positive;
+    default = 48;
+    description = "Pointer cursor size (home/apps/cursor.nix).";
   };
 
   # Look (colours of every program): null = the WM's own default.

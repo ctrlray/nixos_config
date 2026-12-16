@@ -1,14 +1,13 @@
-# The laptop. Everything that is the same on both machines is in ../common.nix,
-# shared switches (window manager, VPN) are in ../../modules.
+# The laptop. Everything it shares with the desktop is in ../common (and home/ for Home Manager);
+# this folder only has what is specific to the laptop (disk, battery/backlight, eduroam, ssh, ...).
 #
 # To update the whole system (after changing anything in the repo) just run: rebuild
 # (alias below) = git add + nixos-rebuild switch --flake /etc/nixos#laptop
-{ config, pkgs, inputs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   imports = [
-    ../common.nix
-    ../../modules
+    ../common
     inputs.disko.nixosModules.disko
     ./disko.nix
     ./hardware-configuration.nix
@@ -25,17 +24,20 @@
 
   networking.hostName = "laptop"; # Define your hostname.
 
-  # Window manager: "qtile", "mango" or "sway" (see modules/wm/default.nix)
-  my.wm = "mango";
+  # Window manager and rice are shared (hosts/common/default.nix: my.wm, my.rice).
+  # To use something else only on this machine, uncomment:
+  # my.wm = "sway";
+  # my.rice = "nordic";
 
-  # Look (see home/rice/): leave commented = the WM's default (sway: gold).
-  my.rice = "nordic";
-
-  # Text sizes (see modules/wm/default.nix).
-  my.ui.fontSize = {
-    terminal = 14; # kitty, pt
-    launcher = 14; # tofi, pt
-    bar = 20; # waybar, px
+  # Text sizes (see modules/wm/default.nix): the laptop screen is smaller.
+  # The bar is 4 smaller than on the desktop (20); its height, icons and spacing scale with it.
+  my.ui = {
+    fontSize = {
+      terminal = 14; # kitty, pt
+      launcher = 14; # fuzzel / rofi / tofi, pt
+      bar = 16; # waybar, px
+    };
+    cursorSize = 32;
   };
 
   # video: backlight (brightnessctl). input: carried over from the old laptop config
@@ -49,10 +51,5 @@
   # Aliases
   environment.shellAliases = {
     rebuild = "sudo git -C /etc/nixos add -A && sudo nixos-rebuild switch --flake /etc/nixos#laptop";
-    vim = "nvim";
   };
-
-  # Gnome-keyring as secret service
-  services.gnome.gnome-keyring.enable = true;
-  security.pam.services.ly.enableGnomeKeyring = true; # unlock the keyring at login
 }

@@ -1,11 +1,9 @@
-# Network: laptop only (the desktop does not use NetworkManager).
+# Network, laptop part: tray applet and eduroam.
+# NetworkManager itself (and the "networkmanager" group) is shared: hosts/common/services.nix
 { ... }:
 
 {
-  # Enable networking
-  networking.networkmanager.enable = true;
-  programs.nm-applet.enable = true; # tray icon, started by hosts/laptop/home/sway-host.nix
-  users.users."eray".extraGroups = [ "networkmanager" ];
+  programs.nm-applet.enable = true; # tray icon, started by hosts/laptop/home/session.nix
 
   # eduroam (TH Nürnberg).
   #

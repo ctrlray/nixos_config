@@ -12,6 +12,14 @@ let
   mc = c: a: "0x${lib.removePrefix "#" c}${a}";
 in
 {
+  # Extra mango lines for one machine (autostart, keys). Set in hosts/<host>/home/,
+  # written to ~/.config/mango/host.conf, which config.conf includes.
+  options.my.mango.extraConfig = lib.mkOption {
+    type = lib.types.lines;
+    default = "";
+    description = "Machine-specific mango config lines.";
+  };
+
   config = lib.mkIf (osConfig.my.wm == "mango") {
     # Default look for this WM (home/rice/). Override with my.rice in hosts/<host>/default.nix
     my.rice.name = lib.mkDefault "nordic";
@@ -32,6 +40,12 @@ in
 
       cursor_theme=${config.home.pointerCursor.name}
       cursor_size=${toString config.home.pointerCursor.size}
+    '';
+
+    # Machine-specific lines (hosts/<host>/home/), included by config.conf
+    xdg.configFile."mango/host.conf".text = ''
+      # Generated from my.mango.extraConfig of this machine (hosts/<host>/home/).
+      ${config.my.mango.extraConfig}
     '';
 
     # Mango config (keybinds, appearance, autostart). Edit it in

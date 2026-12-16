@@ -1,14 +1,19 @@
-# Waybar of the DESKTOP (ddc monitor brightness, night light slider, ...).
-# The laptop has its own bar: hosts/laptop/home/waybar.nix.
+# Waybar, SHARED by both machines: one bar, one look (colours/sizes: home/rice/theme.nix).
+# The laptop differs only through the options below (set in hosts/laptop/home/default.nix):
+#   my.bar.brightness  "ddc" (external monitor over DDC, desktop) or "backlight" (brightnessctl, laptop)
+#   my.bar.extraRight  extra modules at the right end of the bar (laptop: "battery")
+# The bar's size follows my.ui.fontSize.bar (hosts/<host>/default.nix): height, icons and
+# spacing scale with it, so a smaller font gives a proportionally smaller bar.
 #
-# Active only for WMs listed in `workspaceModules` below, so it stays off on qtile
+# Active only for WMs listed in `workspaces` below, so it stays off on qtile
 # (qtile has its own bar in dotfiles/qtile/config.py).
 #
 # The bar is only *installed and configured* here. Each WM starts it itself:
 #   mango -> `exec_once=waybar` in home/wm/mango/config.conf
+#   sway  -> `bar { swaybar_command waybar }` in home/wm/sway/config
 #
 # Adding another Wayland WM later (e.g. niri):
-#   1. add it to `workspaceModules` below with its Waybar workspace module name
+#   1. add it to `workspaces` below with its Waybar workspace module name
 #   2. start `waybar` from that WM's autostart
 {
   config,
@@ -18,56 +23,95 @@
   ...
 }:
 let
+  cfg = config.my.bar;
   wm = osConfig.my.wm;
   p = config.my.rice.palette;
+  fs = osConfig.my.ui.fontSize.bar;
 
-  # WM name -> Waybar module that shows its workspaces
-  workspaceModules = {
-    mango = "mango/workspaces";
-    sway = "sway/workspaces";
-    # niri = "niri/workspaces";
-    # hyprland = "hyprland/workspaces";
+  # WM name -> Waybar module that shows its workspaces (+ its settings)
+  workspaces = {
+    mango = {
+      module = "mango/workspaces";
+      settings = {
+        format = "{value}";
+        on-click = "activate";
+      };
+    };
+    sway = {
+      module = "sway/workspaces";
+      settings = {
+        disable-scroll = true;
+        all-outputs = true;
+        tooltip = false;
+      };
+    };
+    # niri = { module = "niri/workspaces"; settings = { }; };
+    # hyprland = { module = "hyprland/workspaces"; settings = { }; };
   };
 
-  # --- Monitor brightness over DDC (port of dotfiles/qtile/ddc_brightness.py) ---
-  # The value is cached in $XDG_RUNTIME_DIR, because ddcutil is slow (~1s).
-  # Like the qtile widget, it only re-reads the monitor after a re-login.
-  brightness = pkgs.writeShellScript "ddc-brightness" ''
-    bus=12      # same i2c bus as in the qtile config (ddcutil detect)
-    step=10     # percent per click / scroll tick
-    ddc=${pkgs.ddcutil}/bin/ddcutil
-    state="''${XDG_RUNTIME_DIR:-/tmp}/ddc-brightness"
+  # --- Brightness: ONE script (`brightness show|up|down`), the backend depends on the machine ---
+  # Also used by the brightness keys (hosts/laptop/home/session.nix).
+  brightnessBody = {
+    # Monitor brightness over DDC (port of dotfiles/qtile/ddc_brightness.py).
+    # The value is cached in $XDG_RUNTIME_DIR, because ddcutil is slow (~1s).
+    # Like the qtile widget, it only re-reads the monitor after a re-login.
+    ddc = ''
+      bus=${toString cfg.ddcBus}      # i2c bus of the monitor (ddcutil detect)
+      step=10     # percent per click / scroll tick
+      ddc=${pkgs.ddcutil}/bin/ddcutil
+      state="''${XDG_RUNTIME_DIR:-/tmp}/ddc-brightness"
 
-    read_monitor() {
-      out=$($ddc -t --bus "$bus" getvcp 10) || return 1
-      # terse output looks like: VCP 10 C <current> <max>
-      set -- $out
-      [ -n "$4" ] && [ -n "$5" ] || return 1
-      echo "$4 $5" > "$state"
-    }
+      read_monitor() {
+        out=$($ddc -t --bus "$bus" getvcp 10) || return 1
+        # terse output looks like: VCP 10 C <current> <max>
+        set -- $out
+        [ -n "$4" ] && [ -n "$5" ] || return 1
+        echo "$4 $5" > "$state"
+      }
 
-    [ -f "$state" ] || read_monitor || { echo "󰃟 ?"; exit 0; }
+      [ -f "$state" ] || read_monitor || { echo "󰃟 ?"; exit 0; }
 
-    case "''${1:-show}" in
-      up|down)
-        exec 9>"$state.lock"
-        ${pkgs.util-linux}/bin/flock 9
-        read -r cur max < "$state"
-        delta=$(( step * max / 100 ))
-        [ "$1" = down ] && delta=$(( -delta ))
-        new=$(( cur + delta ))
-        [ "$new" -lt 0 ] && new=0
-        [ "$new" -gt "$max" ] && new=$max
-        $ddc -t --bus "$bus" setvcp --noverify 10 "$new"
-        echo "$new $max" > "$state"
-        ${pkgs.procps}/bin/pkill -RTMIN+8 waybar
-        ;;
-      *)
-        read -r cur max < "$state"
-        echo "󰃟 $(( cur * 100 / max ))%"
-        ;;
-    esac
-  '';
+      case "''${1:-show}" in
+        up|down)
+          exec 9>"$state.lock"
+          ${pkgs.util-linux}/bin/flock 9
+          read -r cur max < "$state"
+          delta=$(( step * max / 100 ))
+          [ "$1" = down ] && delta=$(( -delta ))
+          new=$(( cur + delta ))
+          [ "$new" -lt 0 ] && new=0
+          [ "$new" -gt "$max" ] && new=$max
+          $ddc -t --bus "$bus" setvcp --noverify 10 "$new"
+          echo "$new $max" > "$state"
+          ${pkgs.procps}/bin/pkill -RTMIN+8 waybar
+          ;;
+        *)
+          read -r cur max < "$state"
+          echo "󰃟 $(( cur * 100 / max ))%"
+          ;;
+      esac
+    '';
+
+    # Laptop screen backlight
+    backlight = ''
+      ctl=${pkgs.brightnessctl}/bin/brightnessctl
+      case "''${1:-show}" in
+        up)   $ctl -q -n set 10%+ ;;
+        down) $ctl -q -n set 10%- ;;
+      esac
+      case "''${1:-show}" in
+        up|down)
+          ${pkgs.procps}/bin/pkill -RTMIN+8 waybar
+          ;;
+        *)
+          pct=$($ctl -m | ${pkgs.coreutils}/bin/cut -d, -f4 | ${pkgs.coreutils}/bin/tr -d '%')
+          echo "󰃟 ''${pct:-0}%"
+          ;;
+      esac
+    '';
+  }.${cfg.brightness};
+  brightnessScript = pkgs.writeShellScriptBin "brightness" brightnessBody;
+  brightness = "${brightnessScript}/bin/brightness";
 
   # --- Night light (port of dotfiles/qtile/nightlight.py, Wayland version) ---
   # On Wayland the colour change only lasts while gammastep keeps running, so
@@ -198,7 +242,31 @@ let
   '';
 in
 {
-  config = lib.mkIf (workspaceModules ? ${wm}) {
+  options.my.bar = {
+    brightness = lib.mkOption {
+      type = lib.types.enum [
+        "ddc"
+        "backlight"
+      ];
+      default = "ddc";
+      description = "Where the bar's brightness module reads/sets the brightness: external monitor over DDC, or the laptop backlight.";
+    };
+    ddcBus = lib.mkOption {
+      type = lib.types.ints.unsigned;
+      default = 12;
+      description = "i2c bus of the monitor for brightness = \"ddc\" (find it with `ddcutil detect`).";
+    };
+    extraRight = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      description = "Extra modules at the right end of the bar (e.g. \"battery\" on the laptop).";
+    };
+  };
+
+  config = lib.mkIf (workspaces ? ${wm}) {
+    # `brightness` is also used by the brightness keys of the WMs
+    home.packages = [ brightnessScript ];
+
     programs.waybar = {
       enable = true;
       # No systemd service: the WM starts waybar (see header comment)
@@ -207,12 +275,12 @@ in
       settings.mainBar = {
         layer = "top";
         position = "top";
-        height = 38;
+        height = fs * 19 / 10; # 38 at 20, 30 at 16
         margin-top = 8;
         margin-left = 8;
         margin-right = 8;
 
-        modules-left = [ workspaceModules.${wm} ];
+        modules-left = [ workspaces.${wm}.module ];
         modules-center = [ "clock" ];
         modules-right = [
           "custom/capslock"
@@ -220,12 +288,10 @@ in
           "custom/nightlight"
           "custom/brightness"
           "wireplumber"
-        ];
+        ]
+        ++ cfg.extraRight;
 
-        "${workspaceModules.${wm}}" = {
-          format = "{value}";
-          on-click = "activate";
-        };
+        "${workspaces.${wm}.module}" = workspaces.${wm}.settings;
 
         clock = {
           interval = 1;
@@ -248,7 +314,7 @@ in
         };
 
         tray = {
-          icon-size = 22;
+          icon-size = fs + 2;
           spacing = 10;
         };
 
@@ -287,6 +353,19 @@ in
           scroll-step = 5;
           on-click = "${pkgs.pavucontrol}/bin/pavucontrol";
           on-click-right = "${pkgs.wireplumber}/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+          tooltip = false;
+        };
+
+        # Only on the bar when listed in my.bar.extraRight (laptop)
+        battery = {
+          format = "󰁹 {capacity}%";
+          format-charging = "󰂄 {capacity}%";
+          format-plugged = "󰚥 {capacity}%";
+          interval = 5;
+          states = {
+            warning = 20;
+            critical = 10;
+          };
           tooltip = false;
         };
       };

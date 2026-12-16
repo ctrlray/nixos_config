@@ -1,6 +1,6 @@
 # Sway config. Plain sway syntax, linked to ~/.config/sway/config by home/wm/sway.nix.
 # Colours + cursor come from the rice:           ~/.config/sway/config.d/10-rice.conf
-# Machine-specific lines (brightness keys, ...): ~/.config/sway/config.d/50-*.conf
+# Machine-specific lines (brightness keys, ...): ~/.config/sway/config.d/50-host.conf
 # Both are included further down (include ~/.config/sway/config.d/*).
 
 # Use Mod1 for Alt.
@@ -141,5 +141,8 @@ bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1 @DEFAULT_SINK@ 
 bindsym --locked XF86AudioLowerVolume exec wpctl set-volume -l 1 @DEFAULT_SINK@ 0.1-
 bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_SINK@ toggle
 
-# NetworkManager applet + brightness keys: laptop only, see config.d/50-laptop.conf
-# (hosts/laptop/home/sway-host.nix)
+# Floating year calendar (click on the clock in waybar, same as mango)
+for_window [app_id="^floatcal$"] floating enable, resize set 820 900
+
+# NetworkManager applet + brightness keys: laptop only, see config.d/50-host.conf
+# (hosts/laptop/home/session.nix)

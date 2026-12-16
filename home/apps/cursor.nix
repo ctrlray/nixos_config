@@ -1,10 +1,11 @@
-# Pointer cursor: pixel-cursor (https://github.com/ctrlray/pixel-cursor), recoloured
+# Pointer cursor (both machines): pixel-cursor (https://github.com/ctrlray/pixel-cursor), recoloured
 # to match the active rice (my.rice.name, see home/rice/).
 #
 # A rice gets its cursor automatically. To hand-tune one, add an entry to `palettes`
 # below; rices without an entry use their own palette colours (see `fromRice`).
 {
   config,
+  osConfig,
   pkgs,
   inputs,
   ...
@@ -53,7 +54,7 @@ in
     enable = true;
     name = cursorName; # must match the name given to mkCursor
     package = cursorPkg;
-    size = 48;
+    size = osConfig.my.ui.cursorSize; # per machine: hosts/<host>/default.nix
     x11.enable = true;
     gtk.enable = true;
   };

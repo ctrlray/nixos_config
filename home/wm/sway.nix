@@ -2,10 +2,11 @@
 #
 #   home/wm/sway/config               keybinds, appearance, autostart (plain sway config)
 #   ~/.config/sway/config.d/10-rice.conf   window colours + cursor, generated below from the rice
-#   ~/.config/sway/config.d/50-*.conf      machine-specific lines, written by hosts/<host>/home/
+#   ~/.config/sway/config.d/50-host.conf   mouse + machine-specific lines (my.sway.extraConfig,
+#                                          set in hosts/<host>/home/)
 #
-# The bar (waybar) is configured per machine in hosts/<host>/home/waybar.nix and started
-# by the `bar { swaybar_command waybar }` block in the sway config.
+# The bar (waybar) is shared: home/bar/default.nix. It is started by the
+# `bar { swaybar_command waybar }` block in the sway config.
 {
   config,
   osConfig,
@@ -18,6 +19,12 @@ let
   cursor = config.home.pointerCursor;
 in
 {
+  options.my.sway.extraConfig = lib.mkOption {
+    type = lib.types.lines;
+    default = "";
+    description = "Machine-specific sway config lines (autostart, keys).";
+  };
+
   config = lib.mkIf (osConfig.my.wm == "sway") {
     # Default look for this WM (home/rice/). Override with my.rice in hosts/<host>/default.nix
     my.rice.name = lib.mkDefault "gold";
@@ -34,6 +41,16 @@ in
       client.unfocused         ${p.surface}    ${p.base}     ${p.text}         ${p.surface}    ${p.surface}
       client.urgent            ${p.alert}      ${p.base}     ${p.alert}        ${p.alert}      ${p.alert}
       ${lib.optionalString (cursor != null) "seat * xcursor_theme ${cursor.name} ${toString cursor.size}"}
+    '';
+
+    # Mouse (same on both machines) + the lines of this machine
+    xdg.configFile."sway/config.d/50-host.conf".text = ''
+      input type:pointer {
+          accel_profile "flat"
+          pointer_accel 0
+      }
+
+      ${config.my.sway.extraConfig}
     '';
 
     # Launcher (SUPER+d). Its colours come from the rice (home/rice/theme.nix)

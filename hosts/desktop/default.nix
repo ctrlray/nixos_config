@@ -1,7 +1,6 @@
-# The desktop. Everything that is the same on both machines is in ../common.nix,
-# shared switches (window manager, VPN) are in ../../modules.
+# The desktop. Everything it shares with the laptop is in ../common (and home/ for Home Manager);
+# this folder only has what is specific to the desktop.
 {
-  config,
   pkgs,
   inputs,
   ...
@@ -9,8 +8,7 @@
 
 {
   imports = [
-    ../common.nix
-    ../../modules
+    ../common
     ./hardware-configuration.nix
     ./system-hardware
     ./system-software
@@ -20,7 +18,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Kernel
+  # Kernel (pinned, see flake.nix)
   #boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.kernelPackages =
     (import inputs.nixpkgs-kernel {
@@ -30,17 +28,20 @@
 
   networking.hostName = "desktop";
 
-  # Window manager: "qtile", "mango" or "sway" (see modules/wm/default.nix)
-  my.wm = "mango";
+  # Window manager and rice are shared (hosts/common/default.nix: my.wm, my.rice).
+  # To use something else only on this machine, uncomment:
+  # my.wm = "qtile";
+  # my.rice = "ultraviolet";
 
-  # Look (see home/rice/): leave commented = the WM's default (mango: nordic, qtile: ultraviolet, sway: gold).
-  my.rice = "moss";
-
-  # Text sizes (see modules/wm/default.nix).
-  my.ui.fontSize = {
-    terminal = 18; # kitty, pt
-    launcher = 16; # fuzzel / rofi, pt
-    bar = 20; # waybar, px
+  # Text sizes (see modules/wm/default.nix). These are also the defaults, written out here
+  # so you can compare them with the laptop.
+  my.ui = {
+    fontSize = {
+      terminal = 18; # kitty, pt
+      launcher = 16; # fuzzel / rofi, pt
+      bar = 20; # waybar, px
+    };
+    cursorSize = 48;
   };
 
   # i2c: ddcutil / monitor brightness
@@ -54,8 +55,4 @@
     share-on = "systemctl --user start sunshine";
     share-off = "systemctl --user stop sunshine";
   };
-
-  # Authentication keyring
-  services.gnome.gnome-keyring.enable = true;
-  security.pam.services.ly.enableGnomeKeyring = true;
 }

@@ -15,7 +15,7 @@
       enable = true;
       wrapperFeatures.gtk = true;
       # What the sway session itself needs (the bar and launcher come from Home Manager).
-      # Programs that only this machine wants (brightnessctl, flameshot, ...) are in hosts/laptop/.
+      # Programs that only one machine wants (brightnessctl, ...) are in hosts/<host>/.
       extraPackages = with pkgs; [
         swayidle
         swaylock

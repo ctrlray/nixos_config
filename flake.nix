@@ -13,9 +13,8 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    lazyvim.url = "github:pfassina/lazyvim-nix"; # desktop only
+    lazyvim.url = "github:pfassina/lazyvim-nix";
     pixel-cursor = {
-      # desktop only
       url = "github:ctrlray/pixel-cursor";
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -29,7 +28,8 @@
     }@inputs:
     let
       # One machine = one folder in hosts/. Its system config is hosts/<host>/default.nix,
-      # its Home Manager config is hosts/<host>/home/default.nix.
+      # its Home Manager config is hosts/<host>/home/default.nix. Both import the shared
+      # parts (hosts/common for the system, home/ for Home Manager).
       mkHost =
         host:
         nixpkgs.lib.nixosSystem {

@@ -11,6 +11,11 @@ let
   p = config.my.rice.palette;
   raw = c: lib.removePrefix "#" c;
   launcherText = p.launcherText or p.text;
+
+  # Waybar metrics scale with the bar font (my.ui.fontSize.bar, hosts/<host>/default.nix):
+  # `sc 14` = 14px at the desktop's 20px font, 11px at 16px. Same look, just smaller.
+  fs = osConfig.my.ui.fontSize.bar;
+  sc = n: toString (fs * n / 20);
 in
 {
   # --- Kitty: colours only. Font: home/wm/kitty.nix. Padding/opacity: the WM file ---
@@ -172,7 +177,7 @@ in
     }
   '';
 
-  # --- Waybar: look only. What is on the bar lives in hosts/<host>/home/waybar.nix ---
+  # --- Waybar: look only. What is on the bar lives in home/bar/default.nix ---
   programs.waybar.style = ''
     @define-color bg ${p.bg};
     @define-color surface ${p.surface};
@@ -191,7 +196,7 @@ in
     * {
       font-family: "JetBrainsMono Nerd Font";
       font-weight: bold;
-      font-size: ${toString osConfig.my.ui.fontSize.bar}px;
+      font-size: ${toString fs}px;
       min-height: 0;
       border: none;
       border-radius: 0;
@@ -211,10 +216,10 @@ in
     }
     tooltip label { color: @text; }
 
-    #workspaces { margin: 0 6px; }
+    #workspaces { margin: 0 ${sc 6}px; }
     #workspaces button {
       margin: 4px 2px;
-      padding: 0 10px;
+      padding: 0 ${sc 10}px;
       color: @text;
       background: transparent;
       border-radius: 8px;
@@ -233,8 +238,8 @@ in
     /* Caps Lock warning: shape is shared by all rices, colours come from the
        palette (capsBg / capsText, default alert / bg). Hidden while Caps Lock is off. */
     #custom-capslock {
-      margin: 4px 10px 4px 0;
-      padding: 0 14px;
+      margin: 4px ${sc 10}px 4px 0;
+      padding: 0 ${sc 14}px;
       border-radius: 8px;
       background: @caps-bg;
       color: @caps-text;
@@ -249,8 +254,8 @@ in
     #battery,
     #cpu,
     #memory {
-      margin: 7px 0;
-      padding: 0 14px;
+      margin: ${sc 7}px 0;
+      padding: 0 ${sc 14}px;
       border-left: 2px solid @deep;
     }
     #custom-nightlight,

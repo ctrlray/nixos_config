@@ -13,6 +13,12 @@
 }:
 let
   p = config.my.rice.palette;
+  wm = osConfig.my.wm;
+
+workspaceModules = {
+	mango = "mango/workspaces";
+	sway = "sway/workspaces";
+};
 
   # --- Backlight: brightnessctl -> JSON for waybar ---
   brightness = pkgs.writeShellScript "brightness" ''
@@ -75,7 +81,7 @@ let
   pkill = "${pkgs.procps}/bin/pkill";
 in
 {
-  config = lib.mkIf (osConfig.my.wm == "sway") {
+  config = lib.mkIf ( workspaceModules ? ${wm}) {
     programs.waybar = {
       enable = true;
       # No systemd service: sway starts waybar (see header comment)
@@ -89,7 +95,7 @@ in
         margin-left = 8;
         margin-right = 8;
 
-        modules-left = [ "sway/workspaces" ];
+        modules-left = [ workspaceModules.${wm} ];
         modules-center = [ "clock" ];
         modules-right = [
           "custom/capslock"
@@ -102,7 +108,7 @@ in
           "pulseaudio"
         ];
 
-        "sway/workspaces" = {
+        "${workspaceModules.${wm}}" = {
           disable-scroll = true;
           all-outputs = true;
           tooltip = false;

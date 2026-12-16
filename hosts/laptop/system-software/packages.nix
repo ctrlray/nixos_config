@@ -14,6 +14,7 @@
     libqalculate
     git
     btop
+    mpv
     yt-dlp
     anki
     _7zz

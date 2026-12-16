@@ -26,10 +26,10 @@
   networking.hostName = "laptop"; # Define your hostname.
 
   # Window manager: "qtile", "mango" or "sway" (see modules/wm/default.nix)
-  my.wm = "sway";
+  my.wm = "mango";
 
   # Look (see home/rice/): leave commented = the WM's default (sway: gold).
-  my.rice = "gold";
+  my.rice = "nordic";
 
   # Text sizes (see modules/wm/default.nix).
   my.ui.fontSize = {

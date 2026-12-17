@@ -1,5 +1,24 @@
--- Nordic rice for LazyVim. `p` (the palette) is prepended by home/rice/nordic.nix,
--- so colours are edited there, not here.
+-- Nordic rice for LazyVim. `p` (the palette) is prepended by home/rice/neovim.nix, so
+-- the surfaces (background, selection, borders, statusline) are edited in
+-- home/rice/palettes/nordic.nix. The syntax colours are this rice's own and live in
+-- `syn` below, because the 16 terminal colours of a palette are too few and too close to
+-- tell code roles apart.
+--
+-- lilac keywords, blue functions, sage strings, frost types, amber numbers, pale-blue properties
+local syn = {
+  keyword  = "#b09ad0", -- keywords, return, import
+  func     = "#7aa2d4", -- functions, methods, builtin functions
+  string   = "#9bc1ae", -- strings, regex
+  number   = "#e6b673", -- numbers, booleans, constants, true/false/null
+  type     = "#86c5d6", -- types, classes
+  property = "#b9cdee", -- attribute names / fields (the bulk of Nix and config files)
+  operator = "#8a98b5", -- operators, delimiters
+  param    = "#e6d873", -- function parameters
+  builtin  = "#d27ba0", -- self / this, builtin variables, errors
+  special  = "#c7b6e0", -- modules, imports, preprocessor, escapes, links
+  comment  = "#7f8ba6", -- comments (dimmer than text, still readable)
+}
+
 return {
   {
     "folke/tokyonight.nvim",
@@ -24,34 +43,36 @@ return {
         c.fg = p.text
         c.fg_dark = p.white
         c.fg_gutter = p.dim
-        c.comment = p.dim
+        c.comment = syn.comment
         c.dark3 = p.dim
         c.dark5 = p.white
         c.border = p.accent
         c.terminal_black = p.surface
 
-        -- syntax colours
-        c.red = p.red
-        c.red1 = p.red
-        c.orange = p.alert
-        c.yellow = p.brightYellow
-        c.green = p.green
-        c.green1 = p.brightGreen
-        c.green2 = p.green
-        c.cyan = p.cyan
-        c.teal = p.cyan
-        c.blue = p.accent
+        -- base colour slots, taken from `syn` so everything that uses them (diagnostics,
+        -- neo-tree, which-key, markdown, ...) follows the rice
+        c.red = syn.builtin
+        c.red1 = syn.builtin
+        c.orange = syn.number
+        c.yellow = syn.param
+        c.green = syn.string
+        c.green1 = syn.property
+        c.green2 = syn.string
+        c.cyan = syn.special
+        c.teal = syn.special
+        c.blue = syn.func
         c.blue0 = p.overlay
-        c.blue1 = p.accent2
-        c.blue2 = p.accent2
-        c.blue5 = p.brightCyan
-        c.blue6 = p.brightCyan
+        c.blue1 = syn.type
+        c.blue2 = syn.type
+        c.blue5 = syn.operator
+        c.blue6 = syn.special
         c.blue7 = p.overlay
-        c.purple = p.magenta
-        c.magenta = p.magenta
-        c.magenta2 = p.brightMagenta
+        c.purple = syn.keyword
+        c.magenta = syn.keyword
+        c.magenta2 = syn.builtin
       end,
       on_highlights = function(hl, c)
+        -- editor UI
         hl.CursorLine = { bg = p.surface }
         hl.LineNr = { fg = p.dim }
         hl.CursorLineNr = { fg = p.accent, bold = true }
@@ -62,10 +83,69 @@ return {
         hl.FloatBorder = { fg = p.accent, bg = "NONE" }
         hl.TabLineSel = { bg = p.accent, fg = p.bg }
 
+        -- syntax: set explicitly so every role keeps its own colour
+        hl.Comment = { fg = syn.comment, italic = true }
+        hl["@comment"] = { fg = syn.comment, italic = true }
+
+        hl.Keyword = { fg = syn.keyword, italic = true }
+        hl["@keyword"] = { fg = syn.keyword, italic = true }
+        hl["@keyword.function"] = { fg = syn.keyword, italic = true }
+        hl["@keyword.return"] = { fg = syn.keyword, italic = true }
+        hl["@keyword.import"] = { fg = syn.special, italic = true }
+        hl["@keyword.operator"] = { fg = syn.keyword }
+        hl.Statement = { fg = syn.keyword }
+        hl.Conditional = { fg = syn.keyword, italic = true }
+        hl.Repeat = { fg = syn.keyword, italic = true }
+        hl.Exception = { fg = syn.keyword, italic = true }
+
+        hl.Function = { fg = syn.func }
+        hl["@function"] = { fg = syn.func }
+        hl["@function.call"] = { fg = syn.func }
+        hl["@function.method"] = { fg = syn.func }
+        hl["@function.method.call"] = { fg = syn.func }
+        hl["@function.builtin"] = { fg = syn.func, bold = true }
+        hl["@constructor"] = { fg = syn.type }
+
+        hl.String = { fg = syn.string }
+        hl["@string"] = { fg = syn.string }
+        hl["@string.escape"] = { fg = syn.special, bold = true }
+        hl["@string.regexp"] = { fg = syn.special }
+
+        hl.Number = { fg = syn.number }
+        hl.Float = { fg = syn.number }
+        hl.Boolean = { fg = syn.number, bold = true }
+        hl.Constant = { fg = syn.number }
+        hl["@number"] = { fg = syn.number }
+        hl["@boolean"] = { fg = syn.number, bold = true }
+        hl["@constant"] = { fg = syn.number }
+        hl["@constant.builtin"] = { fg = syn.number, bold = true }
+
+        hl.Type = { fg = syn.type }
+        hl["@type"] = { fg = syn.type }
+        hl["@type.builtin"] = { fg = syn.type, italic = true }
+
+        hl.Operator = { fg = syn.operator }
+        hl["@operator"] = { fg = syn.operator }
+        hl.Delimiter = { fg = syn.operator }
+        hl["@punctuation.bracket"] = { fg = p.white }
+        hl["@punctuation.delimiter"] = { fg = syn.operator }
+        hl["@punctuation.special"] = { fg = syn.operator }
+
+        hl.PreProc = { fg = syn.special }
+        hl.Include = { fg = syn.special }
+        hl["@module"] = { fg = syn.special }
+        hl["@attribute"] = { fg = syn.special }
+        hl.Special = { fg = syn.special }
+
+        hl.Identifier = { fg = p.text }
+        hl["@variable"] = { fg = p.text }
+        hl["@variable.builtin"] = { fg = syn.builtin, italic = true }
+        hl["@variable.parameter"] = { fg = syn.param, italic = true }
+
         -- Nix attribute names / properties
-        hl["@variable.member"] = { fg = p.accent2 }
-        hl["@property"] = { fg = p.accent2 }
-        hl["@lsp.type.property"] = { fg = p.accent2 }
+        hl["@variable.member"] = { fg = syn.property }
+        hl["@property"] = { fg = syn.property }
+        hl["@lsp.type.property"] = { fg = syn.property }
       end,
     },
   },
@@ -84,9 +164,9 @@ return {
       opts.options = opts.options or {}
       opts.options.theme = {
         normal = mode(p.accent),
-        insert = mode(p.green),
+        insert = mode(syn.string),
         visual = mode(p.alert),
-        replace = mode(p.red),
+        replace = mode(syn.builtin),
         command = mode(p.accent2),
         inactive = {
           a = { bg = "NONE", fg = p.dim },

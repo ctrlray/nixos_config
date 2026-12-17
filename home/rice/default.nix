@@ -10,8 +10,11 @@
 # Adding a rice:
 #   1. copy home/rice/palettes/nordic.nix to palettes/<name>.nix and recolour it
 #      (it shows up automatically, nothing to register)
-#   2. copy dotfiles/nvim-themes/nordic to dotfiles/nvim-themes/<name> (neovim syntax
-#      colours are the one thing that is per rice, not generated)
+#   2. copy dotfiles/nvim-themes/gentoo to dotfiles/nvim-themes/<name> and change the `syn`
+#      table at the top of its colorscheme.lua (neovim syntax colours are the one thing
+#      that is per rice, not generated; surfaces still come from the palette). Give every
+#      role its own colour: don't just reuse another rice's file, the terminal colours of
+#      a palette are too few and too close to tell keywords, functions and types apart.
 #   3. optional: wallpaper at ~/Pictures/wallpaper-<name>.png (see home/wm/wallpaper.nix),
 #      or put it in the repo as dotfiles/wallpapers/<name>.jpg and it is linked there for you
 #

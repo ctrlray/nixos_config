@@ -28,7 +28,6 @@
   programs.firefox.enable = true;
   programs.localsend.enable = true;
   programs.obs-studio.enable = true;
-  services.hardware.openrgb.enable = true;
 
   # Virtual machines (virt-manager also enables dconf)
   virtualisation.libvirtd = {

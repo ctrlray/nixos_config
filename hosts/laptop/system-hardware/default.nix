@@ -5,7 +5,4 @@
   imports = [
     ./bluetooth.nix
   ];
-
-  # Kept from the old laptop config
-  services.xserver.enable = true;
 }

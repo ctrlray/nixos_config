@@ -17,20 +17,21 @@
   alert = "#f0b36a";
 
   # terminal colours (muted, purple-centred)
+  # (hue-shifted toward the rice colour; red/green/yellow stay recognisable)
   black = "#332e4d";
-  red = "#e07a8c";
-  green = "#9ccf9a";
-  yellow = "#f0b36a";
-  blue = "#7fa6e0";
-  magenta = "#c79be0";
-  cyan = "#7fd0d0";
+  red = "#e07aab";
+  green = "#9acfb4";
+  yellow = "#f08b6a";
+  blue = "#7f83e0";
+  magenta = "#b59be0";
+  cyan = "#7fa5d0";
   white = "#c9c5de";
   brightBlack = "#8d86ab";
-  brightRed = "#eca0ae";
-  brightGreen = "#bce0ba";
-  brightYellow = "#f6cd97";
-  brightBlue = "#a6c3ee";
-  brightMagenta = "#dcbaee";
-  brightCyan = "#a6e0e0";
+  brightRed = "#eca0c5";
+  brightGreen = "#bae0cc";
+  brightYellow = "#f6b097";
+  brightBlue = "#a6a9ee";
+  brightMagenta = "#cebaee";
+  brightCyan = "#a6c1e0";
   brightWhite = "#f1effa";
 }

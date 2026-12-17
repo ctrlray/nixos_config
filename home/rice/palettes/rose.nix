@@ -18,21 +18,22 @@
   alert = "#f0c27b";
 
   # terminal colours (rose-centred, each hue clearly apart from its neighbours)
+  # (hue-shifted toward the rice colour; red/green/yellow stay recognisable)
   black = "#2b2530";
   red = "#e8657f"; # raspberry
-  green = "#b9c58a"; # pistachio
-  yellow = "#f2b880"; # apricot
-  blue = "#84b0d4"; # dusty sky
-  magenta = "#dd7aa6"; # orchid pink
-  cyan = "#7fc7bd"; # seafoam
+  green = "#c5b28a"; # pistachio
+  yellow = "#f29680"; # apricot
+  blue = "#848fd4"; # dusty sky
+  magenta = "#dd7aa4"; # orchid pink
+  cyan = "#7fabc7"; # seafoam
   white = "#dccbd3";
   brightBlack = "#8a7a8f";
   brightRed = "#f28ca0";
-  brightGreen = "#d0dba8";
-  brightYellow = "#f8d0a6";
-  brightBlue = "#a8c9e4";
+  brightGreen = "#dbcba8";
+  brightYellow = "#f8b7a6";
+  brightBlue = "#a8b0e4";
   brightMagenta = "#eba0c0";
-  brightCyan = "#a6dbd3";
+  brightCyan = "#a6c7db";
   brightWhite = "#faeef3";
 
   # optional: bar states

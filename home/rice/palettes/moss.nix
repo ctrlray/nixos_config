@@ -16,20 +16,21 @@
   alert = "#e8b45a";
 
   # terminal colours (muted, earthy, same family)
+  # (hue-shifted toward the rice colour; red/green/yellow stay recognisable)
   black = "#252d27";
-  red = "#d9807a";
-  green = "#8fbf7f";
-  yellow = "#e8b45a";
+  red = "#d99c7a";
+  green = "#8dbf7f";
+  yellow = "#e8df5a";
   blue = "#7fb0b8";
-  magenta = "#b69bc4";
+  magenta = "#a19bc4";
   cyan = "#7fc4aa";
   white = "#c3cfbd";
   brightBlack = "#77877a";
-  brightRed = "#e8a29d";
-  brightGreen = "#b5d6a7";
-  brightYellow = "#f0cb85";
+  brightRed = "#e8b89d";
+  brightGreen = "#b2d6a7";
+  brightYellow = "#f0eb85";
   brightBlue = "#a3cbd2";
-  brightMagenta = "#cdb7d8";
+  brightMagenta = "#bcb7d8";
   brightCyan = "#a3dbc6";
   brightWhite = "#eef4ea";
 

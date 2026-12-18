@@ -7,7 +7,7 @@ flake.nix                 nixosConfigurations.desktop / .laptop  (one line each,
 
 SHARED (both machines)
 hosts/common/             system side: packages.nix, hardware.nix, services.nix, aliases.nix, pyinit.nix,
-                          time zone / locale / user / flakes, and the defaults my.wm + my.rice
+                          time zone / locale / user / flakes, and the defaults my.wm + my.rice + my.cursor
 home/                     Home Manager side
   rice/                   colour schemes: palettes + theme.nix, fastfetch.nix
   wm/                     one file per window manager: qtile, mango, sway, kitty, wallpaper

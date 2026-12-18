@@ -22,10 +22,11 @@
   ];
 
   # Look and window manager: ONE switch for both machines.
-  # A host can still override it with a plain `my.wm = "..."` / `my.rice = "..."` in its
+  # A host can still override it with a plain `my.wm = "..."` / `my.rice = "..."` / `my.cursor = "..."` in its
   # default.nix (that wins over these mkDefault values).
   my.wm = lib.mkDefault "mango"; # "mango", "sway" or "qtile" (see modules/wm/default.nix)
   my.rice = lib.mkDefault "moss"; # any file in home/rice/palettes/, null = the WM's default
+  my.cursor = lib.mkDefault "pixel"; # "pixel" (own, follows the rice), "posy", "catppuccin-mocha", ... see home/apps/cursor.nix
 
   # Set your time zone.
   time.timeZone = "Europe/Berlin";

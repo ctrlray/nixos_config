@@ -28,6 +28,7 @@
   # To use something else only on this machine, uncomment:
   # my.wm = "sway";
   # my.rice = "nordic";
+  # my.cursor = "catppuccin-mocha";
 
   # Text sizes (see modules/wm/default.nix): the laptop screen is smaller.
   # The bar is 4 smaller than on the desktop (20); its height, icons and spacing scale with it.

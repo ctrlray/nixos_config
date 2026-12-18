@@ -10,7 +10,7 @@
 #   2. create modules/wm/hyprland.nix and home/wm/hyprland.nix (copy mango's)
 #   3. add one import line to this file and one to home/wm/default.nix
 #
-# The choice is shared: hosts/common/default.nix sets my.wm (and my.rice) for BOTH machines,
+# The choice is shared: hosts/common/default.nix sets my.wm (and my.rice, my.cursor) for BOTH machines,
 # a host can override it. The bar (waybar) is NOT part of the WM files either: it is one
 # shared bar in home/bar/default.nix, the same on every machine.
 { lib, ... }:
@@ -55,6 +55,14 @@
     type = lib.types.ints.positive;
     default = 48;
     description = "Pointer cursor size (home/apps/cursor.nix).";
+  };
+
+  # Pointer cursor theme. Available cursors = the `choices` list in home/apps/cursor.nix
+  # (checked there, so a typo gives an error that lists them).
+  options.my.cursor = lib.mkOption {
+    type = lib.types.str;
+    default = "pixel";
+    description = "Cursor theme: \"pixel\" (own pixel cursor, follows the rice), \"posy\", \"catppuccin-mocha\", ... see home/apps/cursor.nix.";
   };
 
   # Look (colours of every program): null = the WM's own default.

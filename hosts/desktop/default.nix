@@ -32,7 +32,7 @@
   # To use something else only on this machine, uncomment:
   my.wm = "mango";
   my.rice = "gentoo";
-  my.cursor = "posy";
+  my.cursor = "adwaita";
 
   # Text sizes (see modules/wm/default.nix). These are also the defaults, written out here
   # so you can compare them with the laptop.

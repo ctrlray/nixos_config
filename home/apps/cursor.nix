@@ -5,7 +5,9 @@
 #   my.cursor = "catppuccin-mocha";   # Catppuccin (mauve accent)
 #
 # Set it once for both machines in hosts/common/default.nix, or per machine in
-# hosts/<host>/default.nix. The size is my.ui.cursorSize (also per machine).
+# hosts/<host>/default.nix.
+#
+# Size (per machine): my.ui.cursorSizes.<cursor> if set, otherwise my.ui.cursorSize.
 #
 # "pixel" is https://github.com/ctrlray/pixel-cursor, recoloured to match the active rice
 # (my.rice.name, see home/rice/). A rice gets its pixel cursor automatically. To hand-tune
@@ -27,6 +29,10 @@ let
   p = config.my.rice.palette;
   rice = config.my.rice.name;
   choice = osConfig.my.cursor;
+  sizes = osConfig.my.ui.cursorSizes;
+
+  # names in cursorSizes that are not cursors (typos would otherwise be silently ignored)
+  unknownSizes = lib.filter (n: !(choices ? ${n})) (lib.attrNames sizes);
 
   # ---- "pixel": your own cursor, recoloured per rice ----
 
@@ -135,10 +141,17 @@ let
       or (throw "my.cursor = \"${choice}\" is not a cursor. Available: ${lib.concatStringsSep ", " (lib.attrNames choices)} (home/apps/cursor.nix)");
 in
 {
+  assertions = [
+    {
+      assertion = unknownSizes == [ ];
+      message = "my.ui.cursorSizes has unknown cursors: ${lib.concatStringsSep ", " unknownSizes}. Available: ${lib.concatStringsSep ", " (lib.attrNames choices)}";
+    }
+  ];
+
   home.pointerCursor = {
     enable = true;
     inherit (selected) name package;
-    size = osConfig.my.ui.cursorSize; # per machine: hosts/<host>/default.nix
+    size = sizes.${choice} or osConfig.my.ui.cursorSize; # per machine: hosts/<host>/default.nix
     x11.enable = true;
     gtk.enable = true;
   };

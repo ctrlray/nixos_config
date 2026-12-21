@@ -54,7 +54,18 @@
   options.my.ui.cursorSize = lib.mkOption {
     type = lib.types.ints.positive;
     default = 48;
-    description = "Pointer cursor size (home/apps/cursor.nix).";
+    description = "Default pointer cursor size, for cursors not listed in my.ui.cursorSizes.";
+  };
+
+  # The same number can look very different from theme to theme, so a cursor can have its own.
+  options.my.ui.cursorSizes = lib.mkOption {
+    type = lib.types.attrsOf lib.types.ints.positive;
+    default = { };
+    example = {
+      adwaita = 38;
+      capitaine = 48;
+    };
+    description = "Size per cursor (names as in my.cursor). Cursors not listed use my.ui.cursorSize.";
   };
 
   # Pointer cursor theme. Available cursors = the `choices` list in home/apps/cursor.nix

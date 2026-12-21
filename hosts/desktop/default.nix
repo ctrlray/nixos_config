@@ -42,7 +42,11 @@
       launcher = 16; # fuzzel / rofi, pt
       bar = 20; # waybar, px
     };
-    cursorSize = 38;
+    cursorSize = 38; # default for every cursor not listed below
+    cursorSizes = {
+      adwaita = 38;
+      capitaine = 48;
+    };
   };
 
   # i2c: ddcutil / monitor brightness

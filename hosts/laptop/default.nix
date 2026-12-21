@@ -38,7 +38,10 @@
       launcher = 14; # fuzzel / rofi / tofi, pt
       bar = 16; # waybar, px
     };
-    cursorSize = 32;
+    cursorSize = 32; # default for every cursor not listed below
+    cursorSizes = {
+      # capitaine = 40;
+    };
   };
 
   # video: backlight (brightnessctl). input: carried over from the old laptop config

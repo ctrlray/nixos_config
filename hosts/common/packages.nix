@@ -17,7 +17,6 @@
 
     # browsers (firefox: programs.firefox in services.nix)
     librewolf
-    ungoogled-chromium
 
     # apps
     keepassxc

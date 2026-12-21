@@ -30,9 +30,9 @@
 
   # Window manager and rice are shared (hosts/common/default.nix: my.wm, my.rice).
   # To use something else only on this machine, uncomment:
-  my.wm = "mango";
+  my.wm = "qtile";
   my.rice = "gentoo";
-  my.cursor = "adwaita";
+  my.cursor = "capitaine";
 
   # Text sizes (see modules/wm/default.nix). These are also the defaults, written out here
   # so you can compare them with the laptop.
@@ -42,7 +42,7 @@
       launcher = 16; # fuzzel / rofi, pt
       bar = 20; # waybar, px
     };
-    cursorSize = 48;
+    cursorSize = 38;
   };
 
   # i2c: ddcutil / monitor brightness

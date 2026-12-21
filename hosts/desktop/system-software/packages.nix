@@ -13,6 +13,9 @@
     photocraft
     onlyoffice-desktopeditors
     #gromit-mpx # for drawing on screen
+
+    #games
+    supertuxkart
   ];
 
   # Sunshine for sharing screen and audio

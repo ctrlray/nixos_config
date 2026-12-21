@@ -10,5 +10,6 @@
     ./mpv.nix
     ./neovim.nix
     ./zathura.nix
+    ./chromium.nix
   ];
 }

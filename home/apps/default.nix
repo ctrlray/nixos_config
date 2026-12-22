@@ -11,5 +11,6 @@
     ./neovim.nix
     ./zathura.nix
     ./chromium.nix
+    ./default-apps.nix
   ];
 }

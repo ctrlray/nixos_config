@@ -46,6 +46,7 @@
     cursorSizes = {
       adwaita = 38;
       capitaine = 48;
+      posy = 48;
     };
   };
 

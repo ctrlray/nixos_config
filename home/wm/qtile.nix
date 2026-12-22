@@ -31,6 +31,10 @@
         ${lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: "    \"${k}\": \"${v}\",") p)}
         }
       '';
+    # Store files all have same mtime, so python cant tell when rice.py changes
+    home.activation.clearQtilePycache = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      run rm -rf "$HOME/.config/qtile/__pycache__"
+    '';
 
     # Rofi for qtile (its theme comes from the rice)
     programs.rofi = {

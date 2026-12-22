@@ -21,7 +21,7 @@
     # apps
     keepassxc
     thunderbird
-    joplin-desktop
+    joplin-cli
     signal-desktop
     telegram-desktop
     anki-bin

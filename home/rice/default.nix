@@ -24,7 +24,8 @@
 # to alert and bg, so a rice only sets them to look different from its alert colour),
 # warning, critical (bar states like battery low; default to alert and red).
 #
-# Rices: nordic (mango), ultraviolet (qtile), gold (sway), moss, rose, rumda, cherry, nixos, gentoo.
+# Rices: nordic (mango), ultraviolet (qtile), gold (sway), moss, rose, rumda, cherry, nixos, gentoo,
+# lagoon, hazard.
 # Any rice works with any WM; all but the three WM defaults are picked with my.rice.
 {
   config,

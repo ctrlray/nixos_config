@@ -222,7 +222,7 @@ screens = [
                     },
                 ),
                 sep(),
-                DDCBrightness(bus=12, step=10, update_interval=999),
+                DDCBrightness(bus=4, step=10, update_interval=999),
                 sep(),
                 widget.CPU(
                     format=" {load_percent}%",
@@ -244,6 +244,12 @@ screens = [
                         "Button1": lazy.spawn("pavucontrol"),
                         "Button3": lazy.spawn(
                             "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+                        ),
+                        "Button4": lazy.spawn(
+                            "wpctl set-volume @DEFAULT_SINK@ 5%+ -l 1"
+                        ),
+                        "Button5": lazy.spawn(
+                            "wpctl set-volume @DEFAULT_SINK@ 5%- -l 1"
                         ),
                     },
                 ),

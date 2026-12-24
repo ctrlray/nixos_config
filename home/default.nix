@@ -14,6 +14,4 @@
     ./bar
     ./apps
   ];
-
-  programs.git.enable = true;
 }

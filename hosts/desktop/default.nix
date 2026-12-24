@@ -9,6 +9,8 @@
 {
   imports = [
     ../common
+    inputs.disko.nixosModules.disko
+    ./disko.nix
     ./hardware-configuration.nix
     ./system-hardware
     ./system-software
@@ -52,6 +54,9 @@
 
   # i2c: ddcutil / monitor brightness
   users.users."eray".extraGroups = [ "i2c" ];
+
+  # /data (see disko.nix): a fresh ext4 volume belongs to root, so hand it to the user
+  systemd.tmpfiles.rules = [ "d /data 0700 eray users -" ];
 
   system.stateVersion = "26.05";
 }

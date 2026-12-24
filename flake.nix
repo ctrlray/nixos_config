@@ -9,7 +9,7 @@
       inputs.nixpkgs.follows = "nixpkgs"; # use the same nixpkgs, avoid duplicates
     };
     disko = {
-      # laptop only (declarative partitioning)
+      # declarative partitioning (hosts/<host>/disko.nix)
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };

@@ -19,6 +19,7 @@
     ./services.nix
     ./aliases.nix
     ./pyinit.nix
+    ./pwdcp.nix
   ];
 
   # Look and window manager: ONE switch for both machines.

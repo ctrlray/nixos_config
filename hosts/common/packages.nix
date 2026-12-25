@@ -14,6 +14,8 @@
     _7zz
     yt-dlp
     alsa-utils
+    nix-search-tv
+    fzf
 
     # browsers (firefox: programs.firefox in services.nix)
     librewolf

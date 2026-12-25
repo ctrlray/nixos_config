@@ -1,5 +1,5 @@
 # Packages that only the DESKTOP gets. Shared packages: hosts/common/packages.nix
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   environment.systemPackages = with pkgs; [
@@ -16,13 +16,7 @@
 
     #games
     supertuxkart
+    inputs.freesmlauncher.packages.${pkgs.stdenv.hostPlatform.system}.freesmlauncher
   ];
 
-  # Sunshine for sharing screen and audio
-  #services.sunshine = {
-  #  enable = true;
-  #  autoStart = false;
-  #  capSysAdmin = true;
-  #  openFirewall = true;
-  #};
 }

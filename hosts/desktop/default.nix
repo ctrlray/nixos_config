@@ -33,7 +33,7 @@
   # Window manager and rice are shared (hosts/common/default.nix: my.wm, my.rice).
   # To use something else only on this machine, uncomment:
   my.wm = "qtile";
-  my.rice = "lagoon";
+  my.rice = "moss";
   my.cursor = "posy";
 
   # Text sizes (see modules/wm/default.nix). These are also the defaults, written out here

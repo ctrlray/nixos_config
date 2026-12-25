@@ -5,15 +5,11 @@
 
   programs.ssh = {
     enable = true;
-    matchBlocks."codeberg.org" = {
-      identityFile = "~/.ssh/id_ed25519_codeberg";
-      identitiesOnly = true;
-      addKeysToAgent = "4h";
-    };
-    matchBlocks."github.com" = {
-      identityFile = "~/.ssh/id_ed25519_github";
-      identitiesOnly = true;
-      addKeysToAgent = "4h";
+
+    settings."github.com codeberg.org" = {
+      IdentityFile = "~/.ssh/id_ed25519";
+      IdentitiesOnly = true;
+      AddKeysToAgent = "4h";
     };
   };
 
